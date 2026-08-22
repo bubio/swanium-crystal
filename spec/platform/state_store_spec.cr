@@ -120,4 +120,29 @@ describe Swanium::Platform::StateStore do
       FileUtils.rm_rf(root)
     end
   end
+
+  it "isolates cartridge saves by ROM identity and migrates a legacy title key" do
+    root = Path[Dir.tempdir] / "swanium-cartridge-save-identity-spec"
+    begin
+      store = Swanium::Platform::StateStore.new(root)
+      first = Swanium::Core::WonderSwanBus.new(save_ram_size: 8)
+      second = Swanium::Core::WonderSwanBus.new(save_ram_size: 8)
+      first.write_u8(0x10000_u32, 0x11_u8)
+      second.write_u8(0x10000_u32, 0x22_u8)
+      store.save_cartridge_save(first, "first-rom")
+      store.save_cartridge_save(second, "second-rom")
+
+      restored = Swanium::Core::WonderSwanBus.new(save_ram_size: 8)
+      store.load_cartridge_save(restored, "first-rom", "game.ws")
+      restored.read_u8(0x10000_u32).should eq(0x11_u8)
+
+      File.write(store.cartridge_save_path("legacy.ws"), Bytes[0x5A_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8])
+      store.load_cartridge_save(restored, "migrated-rom", "legacy.ws")
+      restored.read_u8(0x10000_u32).should eq(0x5A_u8)
+      File.exists?(store.cartridge_save_path("migrated-rom")).should be_true
+      File.exists?(store.cartridge_save_path("legacy.ws")).should be_false
+    ensure
+      FileUtils.rm_rf(root)
+    end
+  end
 end

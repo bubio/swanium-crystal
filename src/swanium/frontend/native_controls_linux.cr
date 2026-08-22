@@ -189,12 +189,7 @@ module Swanium::Frontend
       return unless snapshot = @settings_snapshot
       store = Platform::StateStore.default
       store.save_settings(snapshot)
-      bindings = InputBindings.default
-      InputBindings::ACTIONS.each do |input_action|
-        value = snapshot["binding.#{input_action}"]?.try(&.to_i?) || InputBindings::DEFAULTS[input_action]
-        bindings.set(input_action, value)
-      end
-      store.save_settings(snapshot)
+      InputBindings.default.restore(snapshot)
       @keyboard_capture = nil
       @controller_capture = nil
       @settings_snapshot = nil

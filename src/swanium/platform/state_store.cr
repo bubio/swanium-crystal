@@ -44,10 +44,9 @@ module Swanium
 
       def save_settings(values : Hash(String, String)) : Nil
         destination = settings_path
-        Dir.mkdir_p(destination.parent)
         contents = values.keys.sort.map { |key| "#{key}=#{values[key]}" }.join('\n')
         contents += '\n' unless contents.empty?
-        File.write(destination, contents)
+        write_atomically(destination, contents.to_slice)
       end
 
       # Window placement belongs with the other user preferences, rather than
@@ -78,8 +77,7 @@ module Swanium
         entries = recent_roms.reject { |entry| entry == path }
         entries.unshift(path)
         destination = recent_roms_path
-        Dir.mkdir_p(destination.parent)
-        File.write(destination, entries.first(10).join('\n') + '\n')
+        write_atomically(destination, (entries.first(10).join('\n') + '\n').to_slice)
       end
 
       def clear_recent_roms : Nil
@@ -136,18 +134,32 @@ module Swanium
         end.to_a
       end
 
-      def load_cartridge_save(bus : Core::WonderSwanBus, game_id : String) : Nil
+      # Cartridge contents, not their display filename, identify persistent
+      # RAM. The optional legacy name is read only when no content-addressed
+      # save exists, then migrated so same-named ROMs can no longer collide.
+      def load_cartridge_save(bus : Core::WonderSwanBus, cartridge_id : String,
+                              legacy_name : String? = nil) : Nil
         return unless bus.has_save_ram?
-        source = cartridge_save_path(game_id)
-        return unless File.exists?(source)
+        source = cartridge_save_path(cartridge_id)
+        migrated = false
+        unless File.exists?(source)
+          return unless legacy_name
+          source = cartridge_save_path(legacy_name)
+          return unless File.exists?(source)
+          migrated = true
+        end
         bytes = File.read(source).to_slice
-        raise ArgumentError.new("cartridge save size does not match #{game_id}") unless bytes.size == bus.save_ram_size
+        raise ArgumentError.new("cartridge save size does not match #{cartridge_id}") unless bytes.size == bus.save_ram_size
         bus.replace_save_ram(bytes)
+        if migrated
+          save_cartridge_save(bus, cartridge_id)
+          File.delete(source)
+        end
       end
 
-      def save_cartridge_save(bus : Core::WonderSwanBus, game_id : String) : Path?
+      def save_cartridge_save(bus : Core::WonderSwanBus, cartridge_id : String) : Path?
         return nil unless bus.has_save_ram?
-        destination = cartridge_save_path(game_id)
+        destination = cartridge_save_path(cartridge_id)
         write_atomically(destination, bus.save_ram_snapshot)
         destination
       end

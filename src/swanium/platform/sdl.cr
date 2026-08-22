@@ -390,10 +390,10 @@ module Swanium
           bus = Core::WonderSwanBus.new(model: Core::WonderSwanModel::Crystal)
           machine = Core::Machine.new
           debugger = Frontend::Debugger.new
+          machine.reset(bus, 0_u16, 0_u16)
           Frontend::VideoTestPattern.configure(bus)
           configure_audio_test(bus)
           0x10000.times { |address| bus.write_u8(address.to_u32, 0x90_u8) }
-          machine.cpu.reset(0_u16, 0_u16)
           event = uninitialized LibSDL::Event
           running = true
           frequency = LibSDL.get_performance_frequency
@@ -432,7 +432,9 @@ module Swanium
               LibSDL.pause_audio_device(audio_device, debugger.paused ? 1 : 0)
             end
             if controls.take_reset_request?
-              machine.cpu.reset(0_u16, 0_u16)
+              machine.reset(bus, 0_u16, 0_u16)
+              Frontend::VideoTestPattern.configure(bus)
+              configure_audio_test(bus)
               LibSDL.clear_queued_audio(audio_device)
             end
             if requested_scale = controls.take_scale_request
@@ -542,7 +544,7 @@ module Swanium
         opened_rom_path = nil.as(String?)
         bus = Core::WonderSwanBus.from_cartridge(cartridge)
         machine = Core::Machine.new
-        machine.cpu.reset(0xFFFF_u16, 0_u16)
+        machine.reset(bus)
         debugger = Frontend::Debugger.new
         vertical = cartridge.header.vertical
         state_id = cartridge.identity
@@ -552,7 +554,7 @@ module Swanium
         scale = active_session.scale
         begin
           controls.refresh_recent_roms
-          StateStore.default.load_cartridge_save(bus, title)
+          StateStore.default.load_cartridge_save(bus, state_id, title)
           texture = LibSDL.create_texture(renderer, PIXELFORMAT_RGBA32, TEXTUREACCESS_STREAMING,
             display_width, display_height)
           raise SdlError.new(error_message) if texture.null?
@@ -621,7 +623,7 @@ module Swanium
               LibSDL.pause_audio_device(audio_device, debugger.paused ? 1 : 0)
             end
             if controls.take_reset_request?
-              machine.cpu.reset(0xFFFF_u16, 0_u16)
+              machine.reset(bus)
               LibSDL.clear_queued_audio(audio_device)
             end
             if requested_scale = controls.take_scale_request
@@ -722,7 +724,7 @@ module Swanium
             next_frame = wait_for_next_frame(next_frame, frame_ticks, frequency)
           end
         ensure
-          StateStore.default.save_cartridge_save(bus, title)
+          StateStore.default.save_cartridge_save(bus, state_id)
           LibSDL.close_audio_device(audio_device) unless audio_device == 0_u32
           controller.try(&.close)
           LibSDL.destroy_texture(texture) unless texture.null?

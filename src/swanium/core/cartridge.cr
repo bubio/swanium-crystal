@@ -127,6 +127,14 @@ module Swanium
         @output
       end
 
+      # The EEPROM contents are non-volatile, but a console reset clears the
+      # serial command transaction that is currently in flight.
+      def reset : Nil
+        @input = 0_u16
+        @output = 0xFFFF_u16
+        @write_enabled = false
+      end
+
       def write_data(value : UInt16) : Nil
         @input = value
       end

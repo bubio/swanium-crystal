@@ -67,6 +67,25 @@ module Swanium
         @save_ram.copy_from(data)
       end
 
+      # Resets CPU-visible peripheral state while retaining RAM and
+      # cartridge-backed storage. Software commonly expects reset to restart
+      # execution without discarding working memory or SRAM/EEPROM contents.
+      def reset : Nil
+        @ports.fill(0_u8)
+        @ports[0x9E] = 0x03_u8
+        @linear_offset = 0xFF_u8
+        @ram_bank = 0xFF_u8
+        @ram_bank_hi = 0xFF_u8
+        @rom_bank0 = 0xFF_u8
+        @rom_bank0_hi = 0xFF_u8
+        @rom_bank1 = 0xFF_u8
+        @rom_bank1_hi = 0xFF_u8
+        @interrupts.reset
+        @voice_writes.clear
+        @dma.reset
+        @eeprom.try(&.reset)
+      end
+
       # Snapshot methods intentionally return independent buffers. Hardware
       # state must otherwise be mutated through the address or I/O maps so
       # device-specific masks and side effects cannot be bypassed.

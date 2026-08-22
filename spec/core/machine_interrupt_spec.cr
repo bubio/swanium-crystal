@@ -1,6 +1,29 @@
 require "../spec_helper"
 
 describe Swanium::Core::Machine do
+  it "resets all volatile devices while preserving RAM and cartridge saves" do
+    bus = Swanium::Core::WonderSwanBus.new(save_ram_size: 8, model: Swanium::Core::WonderSwanModel::Crystal)
+    machine = Swanium::Core::Machine.new
+    bus.write_u8(0_u32, 0x90_u8)
+    bus.write_u8(0x10000_u32, 0x5A_u8)
+    bus.write_io(0x00_u8, 0x3F_u8)
+    bus.set_keys(Swanium::Core::WonderSwanKey::A)
+    machine.cpu.reset(0_u16, 0_u16)
+    machine.run_wonder_swan_frame(bus)
+
+    machine.reset(bus)
+
+    machine.cpu.registers.cs.should eq(0xFFFF_u16)
+    machine.cpu.registers.ip.should eq(0_u16)
+    machine.cycles.should eq(0_u64)
+    machine.scanline.should eq(0_u16)
+    bus.read_u8(0_u32).should eq(0x90_u8)
+    bus.read_u8(0x10000_u32).should eq(0x5A_u8)
+    bus.read_io(0x00_u8).should eq(0_u8)
+    bus.keys.should eq(0_u16)
+    machine.ppu.pixel_rgb444(0, 0).should eq(0_u16)
+  end
+
   it "uses the WonderSwan interrupt base and bus priority" do
     bus = Swanium::Core::WonderSwanBus.new
     512.times { |address| bus.write_u8(address.to_u32, 0x90_u8) }

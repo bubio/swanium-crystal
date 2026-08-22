@@ -26,7 +26,10 @@ module Swanium
         @@default ||= new
       end
 
-      def initialize
+      # The store is injected so bindings remain a small domain object rather
+      # than a service-locator wrapper. The application default preserves the
+      # one-line construction used by platform adapters.
+      def initialize(@store : Platform::StateStore = Platform::StateStore.default)
         @scancodes = Hash(Symbol, Int32).new
         ACTIONS.each { |action| @scancodes[action] = DEFAULTS[action] }
         load
@@ -69,43 +72,43 @@ module Swanium
 
       def controller_button(action : Symbol) : Int32
         defaults = {a: 0, b: 1, start: 6}
-        Platform::StateStore.default.settings["controller.#{action}"]?.try(&.to_i?).try(&.clamp(0, 20)) || defaults[action]
+        @store.settings["controller.#{action}"]?.try(&.to_i?).try(&.clamp(0, 20)) || defaults[action]
       end
 
       def set_controller_button(action : Symbol, button : Int32) : Nil
         raise ArgumentError.new("unknown controller action: #{action}") unless [:a, :b, :start].includes?(action)
-        settings = Platform::StateStore.default.settings
+        settings = @store.settings
         settings["controller.#{action}"] = button.to_s
-        Platform::StateStore.default.save_settings(settings)
+        @store.save_settings(settings)
       end
 
       def reset_controller : Nil
-        settings = Platform::StateStore.default.settings
+        settings = @store.settings
         ["controller.a", "controller.b", "controller.start", "controller.dpad", "controller.left_stick", "controller.right_stick"].each do |key|
           settings.delete(key)
         end
-        Platform::StateStore.default.save_settings(settings)
+        @store.save_settings(settings)
       end
 
       def controller_enabled?(name : String, default : Bool = true) : Bool
-        Platform::StateStore.default.settings["controller.#{name}"]?.try { |value| value == "true" } || default
+        @store.settings["controller.#{name}"]?.try { |value| value == "true" } || default
       end
 
       # 0 = disabled, 1 = X pad, 2 = Y pad.
       def controller_destination(name : String, default : Int32) : Int32
-        Platform::StateStore.default.settings["controller.#{name}"]?.try(&.to_i?).try(&.clamp(0, 2)) || default
+        @store.settings["controller.#{name}"]?.try(&.to_i?).try(&.clamp(0, 2)) || default
       end
 
       def set_controller_destination(name : String, destination : Int32) : Nil
-        settings = Platform::StateStore.default.settings
+        settings = @store.settings
         settings["controller.#{name}"] = destination.clamp(0, 2).to_s
-        Platform::StateStore.default.save_settings(settings)
+        @store.save_settings(settings)
       end
 
       def set_controller_enabled(name : String, enabled : Bool) : Nil
-        settings = Platform::StateStore.default.settings
+        settings = @store.settings
         settings["controller.#{name}"] = enabled.to_s
-        Platform::StateStore.default.save_settings(settings)
+        @store.save_settings(settings)
       end
 
       def self.controller_button_names : Array(String)
@@ -131,8 +134,18 @@ module Swanium
         CONTROLLER_BUTTON_OPTIONS.find { |option| option[1] == button }.try(&.[0]) || "Button #{button}"
       end
 
+      # Restores the in-memory keyboard view from a complete settings snapshot.
+      # The caller owns writing that snapshot, which makes dialog cancellation
+      # one transaction rather than one disk write per action.
+      def restore(snapshot : Hash(String, String)) : Nil
+        ACTIONS.each do |action|
+          value = snapshot["binding.#{action}"]?.try(&.to_i?)
+          @scancodes[action] = value && value >= 0 ? value : DEFAULTS[action]
+        end
+      end
+
       private def load : Nil
-        Platform::StateStore.default.settings.each do |key, value|
+        @store.settings.each do |key, value|
           next unless key.starts_with?("binding.")
           action = ACTIONS.find { |candidate| candidate.to_s == key[8..] }
           scancode = value.to_i?
@@ -141,9 +154,9 @@ module Swanium
       end
 
       private def save : Nil
-        settings = Platform::StateStore.default.settings
+        settings = @store.settings
         ACTIONS.each { |action| settings["binding.#{action}"] = @scancodes[action].to_s }
-        Platform::StateStore.default.save_settings(settings)
+        @store.save_settings(settings)
       end
     end
   end

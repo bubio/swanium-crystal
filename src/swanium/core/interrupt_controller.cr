@@ -76,6 +76,10 @@ module Swanium
         @keys = keys
       end
 
+      def reset : Nil
+        @keys = 0_u16
+      end
+
       def pending_vector? : UInt8?
         7.downto(0) do |priority|
           return @ports[0xB0] &+ priority.to_u8 if @ports[0xB4].bit(priority) == 1

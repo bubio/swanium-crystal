@@ -35,6 +35,22 @@ module Swanium
         @next_frame_cycle = CYCLES_PER_FRAME
       end
 
+      # The machine is the reset boundary: reset every volatile processing
+      # device together so frontends cannot accidentally restart only the CPU.
+      # RAM and cartridge-backed storage belong to the bus and intentionally
+      # survive this console reset.
+      def reset(bus : WonderSwanBus, code_segment : UInt16 = 0xFFFF_u16,
+                instruction_pointer : UInt16 = 0_u16) : Nil
+        @cpu.reset(code_segment, instruction_pointer)
+        @apu.reset
+        @ppu.reset
+        bus.reset
+        @cycles = 0_u64
+        @scanline_cycles = 0_u32
+        @scanline = 0_u16
+        @next_frame_cycle = CYCLES_PER_FRAME
+      end
+
       # Run one CPU instruction and acknowledge the WonderSwan bus's
       # highest-priority enabled request at the following instruction boundary.
       def step(bus : WonderSwanBus) : UInt32

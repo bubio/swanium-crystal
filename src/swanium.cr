@@ -59,7 +59,7 @@ module Swanium
       state_store = Platform::StateStore.default
       raise "ROM smoke did not persist save-state slot 0" unless state_store.state_exists?(cartridge.identity, 0)
       if cartridge.header.save_medium != Core::SaveMedium::None
-        save_path = state_store.cartridge_save_path(title)
+        save_path = state_store.cartridge_save_path(cartridge.identity)
         unless File.exists?(save_path) && File.size(save_path) == cartridge.header.save_medium.size
           raise "ROM smoke did not persist cartridge save"
         end
@@ -74,7 +74,7 @@ module Swanium
         title = File.basename(path)
         bus = Core::WonderSwanBus.from_cartridge(cartridge)
         machine = Core::Machine.new
-        machine.cpu.reset(0xFFFF_u16, 0_u16)
+        machine.reset(bus)
         frames.times do |frame|
           machine.run_wonder_swan_frame(bus)
           if opcode = machine.cpu.fault_opcode
