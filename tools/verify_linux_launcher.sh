@@ -47,7 +47,17 @@ while [ "$run" -le 3 ]; do
     exit 1
   fi
 
-  if ! xprop -id "$window" _NET_WM_ICON 2>/dev/null | grep -q '_NET_WM_ICON(CARDINAL)'; then
+  icon_published=
+  icon_attempt=0
+  while [ "$icon_attempt" -lt 100 ]; do
+    if xprop -id "$window" _NET_WM_ICON 2>/dev/null | grep -q '_NET_WM_ICON(CARDINAL)'; then
+      icon_published=1
+      break
+    fi
+    icon_attempt=$((icon_attempt + 1))
+    sleep 0.01
+  done
+  if [ -z "$icon_published" ]; then
     echo "launcher window did not publish the Swanium Crystal icon on run $run" >&2
     exit 1
   fi
