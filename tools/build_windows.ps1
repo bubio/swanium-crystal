@@ -62,7 +62,7 @@ if ($LASTEXITCODE -ne 0) { throw "Compiling the Windows icon resource failed" }
 $flags = @()
 if ($Configuration -eq "release") { $flags += @("--release", "--no-debug") }
 $flags += "--static"
-$linkFlags = '"{0}" "{1}" /LIBPATH:"{2}" SDL2.lib user32.lib gdi32.lib comdlg32.lib shell32.lib comctl32.lib' -f $object, $resource, $library
+$linkFlags = '"{0}" "{1}" /SUBSYSTEM:WINDOWS /LIBPATH:"{2}" SDL2.lib user32.lib gdi32.lib comdlg32.lib shell32.lib comctl32.lib' -f $object, $resource, $library
 & $Crystal build @flags --link-flags $linkFlags (Join-Path $root "src\swanium.cr") -o $outputPath
 if ($LASTEXITCODE -ne 0) { throw "Building Swanium Crystal failed" }
 

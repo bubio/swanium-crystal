@@ -80,6 +80,7 @@ jobs:
           bin\swanium-crystal.exe --version
           if (-not (Test-Path bin\SDL2.dll)) { throw "SDL2.dll is missing" }
           dumpbin /headers bin\swanium-crystal.exe | Select-String '8664 machine'
+          dumpbin /headers bin\swanium-crystal.exe | Select-String 'Windows GUI'
       - name: Run copyright-free headless fixture
         shell: pwsh
         run: crystal run tools/run_headless_fixture.cr -- bin\swanium-crystal.exe
@@ -88,10 +89,22 @@ jobs:
         run: |
           $version = (Select-String '^version: *(.+)$' shard.yml).Matches[0].Groups[1].Value
           pwsh -NoProfile -File tools/package_windows.ps1 -Executable bin\swanium-crystal.exe -Output "dist\Swanium-Crystal-$version-windows-${{ matrix.arch }}.zip"
-      - name: Upload Windows artifact
+      - name: Upload Windows application artifact
+        if: github.event_name != 'release'
         uses: actions/upload-artifact@v4
         with:
           name: swanium-crystal-windows-${{ matrix.arch }}
+          path: |
+            bin/swanium-crystal.exe
+            bin/SDL2.dll
+            README.md
+            LICENSE
+          if-no-files-found: error
+      - name: Upload Windows release archive
+        if: github.event_name == 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: swanium-crystal-windows-${{ matrix.arch }}-release
           path: dist/Swanium-Crystal-*-windows-${{ matrix.arch }}.zip
           if-no-files-found: error
 
