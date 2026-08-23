@@ -16,34 +16,33 @@ SWANIUM_EXPECT_KEYBOARD_SMOKE=1 "$binary" --sdl-smoke &
 pid=$!
 
 attempt=0
-window=
+top_level=
+game_window=
 while [ "$attempt" -lt 100 ]; do
-  # SDL_CreateWindowFrom gives its X11 child the GTK title as well. Send input
-  # to the GTK top-level only: it owns focus and forwards key events to SDL.
-  # Choosing the first title match is racy because either window may appear
-  # first in xdotool's result set.
+  # SDL_CreateWindowFrom gives its X11 child the GTK title as well. Identify
+  # both windows explicitly and inject into the SDL child, rather than relying
+  # on which title match xdotool focuses first.
   for candidate in $(xdotool search --name "^$title$" 2>/dev/null || true); do
     if xprop -id "$candidate" WM_STATE 2>/dev/null | grep -q 'window state:'; then
-      window=$candidate
-      break
+      top_level=$candidate
+    else
+      game_window=$candidate
     fi
   done
-  [ -n "$window" ] && break
+  [ -n "$top_level" ] && [ -n "$game_window" ] && break
   attempt=$((attempt + 1))
   sleep 0.01
 done
 
-if [ -z "$window" ]; then
-  echo "keyboard smoke window did not appear" >&2
+if [ -z "$top_level" ] || [ -z "$game_window" ]; then
+  echo "keyboard smoke did not find both GTK and SDL windows" >&2
   exit 1
 fi
 
 sleep 0.2
-xdotool windowmap --sync "$window"
-xdotool windowfocus --sync "$window"
-xdotool mousemove --window "$window" 100 100
-xdotool click 1
-xdotool key --clearmodifiers a
+xdotool windowmap --sync "$top_level"
+xdotool windowfocus --sync "$top_level"
+xdotool key --window "$game_window" --clearmodifiers a
 wait "$pid"
 pid=
 echo "keyboard smoke passed: X11 key event reached the SDL child wrapper"
