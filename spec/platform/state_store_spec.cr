@@ -81,9 +81,9 @@ describe Swanium::Platform::StateStore do
     root = Path[Dir.tempdir] / "swanium-settings-spec"
     begin
       store = Swanium::Platform::StateStore.new(root)
-      store.save_settings({"volume" => "42", "binding.a" => "29"})
+      store.save_settings({"volume" => "42", "binding.a" => "29", "renderer" => "1"})
 
-      store.settings.should eq({"binding.a" => "29", "volume" => "42"})
+      store.settings.should eq({"binding.a" => "29", "renderer" => "1", "volume" => "42"})
     ensure
       FileUtils.rm_rf(root)
     end

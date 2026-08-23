@@ -372,6 +372,8 @@ module Swanium
           texture = LibSDL.create_texture(renderer, PIXELFORMAT_RGBA32, TEXTUREACCESS_STREAMING,
             Core::Ppu::SCREEN_WIDTH, Core::Ppu::SCREEN_HEIGHT)
           raise SdlError.new(error_message) if texture.null?
+          renderer_mode = controls.initial_renderer
+          check(LibSDL.set_texture_scale_mode(texture, renderer_mode))
           controls.attach_status(window)
           resize_game_window(controls, window, Core::Ppu::SCREEN_WIDTH, Core::Ppu::SCREEN_HEIGHT, scale)
           controller = Controller.open_first
@@ -407,7 +409,6 @@ module Swanium
           fps_anchor = LibSDL.get_performance_counter
           emulated_frames = 0_u32
           fullscreen = false
-          renderer_mode = 0
           while running && !controls.quit_requested && frame_limit.try { |limit| presented_frames < limit } != false
             while LibSDL.poll_event(pointerof(event)) != 0
               running = false if event.type == EVENT_QUIT
@@ -453,6 +454,7 @@ module Swanium
             if requested_renderer = controls.take_renderer_request
               renderer_mode = requested_renderer
               check(LibSDL.set_texture_scale_mode(texture, renderer_mode))
+              controls.save_renderer(renderer_mode)
             end
             if slot = controls.take_save_state_request
               save_state_with_feedback(controls, machine, bus, "video-demo", slot)
@@ -554,6 +556,8 @@ module Swanium
           texture = LibSDL.create_texture(renderer, PIXELFORMAT_RGBA32, TEXTUREACCESS_STREAMING,
             display_width, display_height)
           raise SdlError.new(error_message) if texture.null?
+          renderer_mode = controls.initial_renderer
+          check(LibSDL.set_texture_scale_mode(texture, renderer_mode))
           resize_game_window(controls, window, display_width, display_height, scale)
           controller = Controller.open_first
           controls.update_state_slots(state_id)
@@ -589,7 +593,6 @@ module Swanium
           fps_anchor = LibSDL.get_performance_counter
           emulated_frames = 0_u32
           fullscreen = active_session.fullscreen
-          renderer_mode = 0
           while running && !controls.quit_requested && frame_limit.try { |limit| presented_frames < limit } != false
             while LibSDL.poll_event(pointerof(event)) != 0
               running = false if event.type == EVENT_QUIT
@@ -640,6 +643,7 @@ module Swanium
             if requested_renderer = controls.take_renderer_request
               renderer_mode = requested_renderer
               check(LibSDL.set_texture_scale_mode(texture, renderer_mode))
+              controls.save_renderer(renderer_mode)
             end
             if slot = controls.take_save_state_request
               save_state_with_feedback(controls, machine, bus, state_id, slot)
@@ -1014,6 +1018,7 @@ module Swanium
         opened_rom_path = nil.as(String?)
         scale = active_session.scale
         fullscreen = active_session.fullscreen
+        renderer_mode = controls.initial_renderer
         begin
           resize_game_window(controls, window, Core::Ppu::SCREEN_WIDTH, Core::Ppu::SCREEN_HEIGHT, scale)
           controls.update_status("No ROM loaded", 0.0, false)
@@ -1050,7 +1055,11 @@ module Swanium
                 check(LibSDL.set_window_fullscreen(window, fullscreen ? WINDOW_FULLSCREEN_DESKTOP : 0_u32))
               {% end %}
             end
-            controls.update_menu_state(false, scale, fullscreen, 0)
+            if requested_renderer = controls.take_renderer_request
+              renderer_mode = requested_renderer
+              controls.save_renderer(renderer_mode)
+            end
+            controls.update_menu_state(false, scale, fullscreen, renderer_mode)
             sync_game_window_size(window)
             check(LibSDL.render_clear(renderer))
             LibSDL.render_present(renderer)

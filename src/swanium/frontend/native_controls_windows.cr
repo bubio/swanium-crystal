@@ -110,6 +110,14 @@ module Swanium::Frontend
       settings = Platform::StateStore.default.settings; settings["scale"] = scale.clamp(1, 4).to_s; Platform::StateStore.default.save_settings(settings)
     end
 
+    def initial_renderer : Int32
+      Platform::StateStore.default.settings["renderer"]?.try(&.to_i?).try(&.clamp(0, 1)) || 0
+    end
+
+    def save_renderer(renderer : Int32) : Nil
+      settings = Platform::StateStore.default.settings; settings["renderer"] = renderer.clamp(0, 1).to_s; Platform::StateStore.default.save_settings(settings)
+    end
+
     def update_status(title : String, fps : Float64, paused : Bool) : Nil
       WindowsMenu.status(title, paused ? "paused" : "#{fps.round.to_i} fps")
     end
