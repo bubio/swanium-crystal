@@ -97,7 +97,18 @@ module Swanium
 
       # 0 = disabled, 1 = X pad, 2 = Y pad.
       def controller_destination(name : String, default : Int32) : Int32
-        @settings["controller.#{name}"]?.try(&.to_i?).try(&.clamp(0, 2)) || default
+        if destination = @settings["controller.#{name}"]?.try(&.to_i?)
+          return destination.clamp(0, 2)
+        end
+
+        # Settings written before the controller panel grouped each input by
+        # destination (for example, controller.x_dpad=true). Keep those
+        # installations working until the user changes the mapping in the
+        # current UI. X wins when an old configuration enabled both pads,
+        # matching the old input application's evaluation order.
+        return 1 if @settings["controller.x_#{name}"]? == "true"
+        return 2 if @settings["controller.y_#{name}"]? == "true"
+        default
       end
 
       def set_controller_destination(name : String, destination : Int32) : Nil

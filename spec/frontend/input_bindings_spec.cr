@@ -51,4 +51,25 @@ describe Swanium::Frontend::InputBindings do
       FileUtils.rm_rf(root)
     end
   end
+
+  it "honors legacy controller direction settings" do
+    root = Path[Dir.tempdir] / "swanium-controller-direction-spec"
+    begin
+      store = Swanium::Platform::StateStore.new(root)
+      store.save_settings({
+        "controller.x_dpad"       => "true",
+        "controller.y_left_stick" => "true",
+      })
+      bindings = Swanium::Frontend::InputBindings.new(store)
+
+      bindings.controller_destination("dpad", 0).should eq(1)
+      bindings.controller_destination("left_stick", 0).should eq(2)
+      bindings.controller_destination("right_stick", 0).should eq(0)
+
+      bindings.set_controller_destination("dpad", 2)
+      bindings.controller_destination("dpad", 0).should eq(2)
+    ensure
+      FileUtils.rm_rf(root)
+    end
+  end
 end

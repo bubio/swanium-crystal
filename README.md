@@ -38,8 +38,8 @@ Swanium Crystal は、WonderSwan、WonderSwan Color、WonderSwan Crystal 向け�
 | --- | --- | --- | --- |
 | macOS | `Swanium-Crystal-<version>-macos-<arch>.zip` | `.zip`（`.app` を収録） | `arm64`、`x86_64` |
 | Windows | `Swanium-Crystal-<version>-windows-<arch>.zip` | `.zip` | `x86_64`、`arm64` |
-| Linux | `swanium-crystal-<version>-linux-<arch>.deb` | `.deb` | `amd64`、`arm64` |
-| Linux | `swanium-crystal-<version>-linux-<arch>.rpm` | `.rpm` | `x86_64`、`aarch64` |
+| Linux | `Swanium-Crystal-<version>-linux-<arch>.deb` | `.deb` | `amd64`、`arm64` |
+| Linux | `Swanium-Crystal-<version>-linux-<arch>.rpm` | `.rpm` | `x86_64`、`aarch64` |
 | Linux | `Swanium-Crystal-<version>-linux-<arch>.AppImage` | AppImage | `x86_64`、`aarch64` |
 
 macOS では ZIP を展開して `Swanium Crystal.app` を Applications フォルダへ移動します。Windows では ZIP を展開して `swanium-crystal.exe` を実行します。Linux 版は X11、または Wayland 上の XWayland を使用します。GTK3 がウィンドウとメニューを、SDL2 が同じウィンドウ内のゲーム画面を担当します。Wayland ネイティブバックエンドには対応していません。
