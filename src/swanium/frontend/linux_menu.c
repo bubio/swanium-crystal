@@ -54,6 +54,15 @@ static void set_window_icon(GtkWindow *gtk_window) {
   g_free(executable);
 }
 
+/* GTK keeps the requested icon until realization. Publish it explicitly once
+ * the X11 window exists, so the window manager receives _NET_WM_ICON even
+ * when no desktop launcher has associated this process with an application. */
+static void publish_window_icon(GtkWindow *gtk_window) {
+  GdkWindow *native = gtk_widget_get_window(GTK_WIDGET(gtk_window));
+  GdkPixbuf *icon = gtk_window_get_icon(gtk_window);
+  if (native && icon) gdk_window_set_icon(native, NULL, icon);
+}
+
 static void activate(GtkWidget *item, gpointer data) {
   if (syncing_menu) return;
   action = GPOINTER_TO_INT(data);
@@ -316,6 +325,7 @@ void *swanium_linux_menu_build(const char *title, int volume, int initial_scale,
   update_chrome_layout();
   gtk_box_pack_start(GTK_BOX(box), status_bar, FALSE, FALSE, 0);
   gtk_widget_show_all(window);
+  publish_window_icon(GTK_WINDOW(window));
   while (gtk_events_pending()) gtk_main_iteration();
   if (!gtk_widget_get_realized(game_area) || !gtk_widget_get_window(game_area)) {
     g_strlcpy(error_text, "GTK3 did not realize the game drawing area", sizeof error_text);
@@ -594,6 +604,7 @@ void swanium_linux_menu_settings(void) {
   gtk_container_add(GTK_CONTAINER(action_buttons), cancel); gtk_container_add(GTK_CONTAINER(action_buttons), apply);
   gtk_box_pack_end(GTK_BOX(root), action_buttons, FALSE, FALSE, 0);
   gtk_widget_show_all(settings_window);
+  publish_window_icon(GTK_WINDOW(settings_window));
 }
 void swanium_linux_menu_smoke_open_settings(void) { action = SETTINGS; }
 int swanium_linux_menu_smoke_settings_visible(void) { return settings_window && gtk_widget_get_visible(settings_window); }
