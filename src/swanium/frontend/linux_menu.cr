@@ -1,4 +1,5 @@
 @[Link("gtk-3")]
+@[Link("X11")]
 lib LibLinuxMenu
   fun build = swanium_linux_menu_build(title : LibC::Char*, volume : Int32, scale : Int32, width : Int32, height : Int32, x : Int32, y : Int32) : Void*
   fun error_text = swanium_linux_menu_error_text : LibC::Char*
@@ -18,6 +19,7 @@ lib LibLinuxMenu
   fun window_position = swanium_linux_menu_window_position(x : Int32*, y : Int32*) : Nil
   fun menu_min_width = swanium_linux_menu_menu_min_width : Int32
   fun status_min_width = swanium_linux_menu_status_min_width : Int32
+  fun fullscreen_active = swanium_linux_menu_fullscreen_active : Int32
   fun fullscreen = swanium_linux_menu_fullscreen(enabled : Int32) : Nil
   fun state = swanium_linux_menu_state(paused : Int32, scale : Int32, fullscreen : Int32, renderer : Int32) : Nil
   fun volume = swanium_linux_menu_volume : Int32
@@ -159,6 +161,10 @@ module Swanium::Frontend::LinuxMenu
 
   def self.fullscreen=(value : Bool) : Nil
     LibLinuxMenu.fullscreen(value ? 1 : 0)
+  end
+
+  def self.fullscreen? : Bool
+    LibLinuxMenu.fullscreen_active != 0
   end
 
   def self.state(paused : Bool, scale : Int32, fullscreen : Bool, renderer : Int32) : Nil

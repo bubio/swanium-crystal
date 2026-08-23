@@ -774,7 +774,7 @@ module Swanium
             smoke_width = 224
             smoke_height = 144
             event = uninitialized LibSDL::Event
-            (expect_keyboard ? {keyboard_smoke_frames, 65}.max : 65).times do |frame|
+            (expect_keyboard ? {keyboard_smoke_frames, 110}.max : 110).times do |frame|
               if frame == 0
                 Frontend::LinuxMenu.smoke_open_settings
               elsif frame == 1
@@ -801,10 +801,14 @@ module Swanium
                 Frontend::LinuxMenu.smoke_finish_settings(false)
               elsif frame == 8
                 raise SdlError.new("GTK settings window did not close after verification") if Frontend::LinuxMenu.smoke_settings_visible?
-              elsif frame == 9
+              elsif frame == 65
                 Frontend::LinuxMenu.fullscreen = true
-              elsif frame == 10
+              elsif frame == 80
+                raise SdlError.new("GTK window manager did not enter fullscreen") unless Frontend::LinuxMenu.fullscreen?
+              elsif frame == 90
                 Frontend::LinuxMenu.fullscreen = false
+              elsif frame == 100
+                raise SdlError.new("GTK window manager did not leave fullscreen") if Frontend::LinuxMenu.fullscreen?
               end
               check(LibSDL.set_texture_scale_mode(texture, 1)) if frame == 12
               check(LibSDL.set_texture_scale_mode(texture, 0)) if frame == 14
@@ -861,7 +865,7 @@ module Swanium
               end
               controls.pump
               sync_game_window_size(window)
-              verify_size = frame.in?(0..8) || frame.in?({16, 23, 35, 42, 49, 56, 63})
+              verify_size = frame.in?(0..8) || frame.in?({16, 23, 35, 42, 49, 56, 63, 105})
               if verify_size
                 expected_width = smoke_width * smoke_scale
                 expected_height = smoke_height * smoke_scale

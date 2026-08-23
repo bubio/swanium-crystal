@@ -1,7 +1,9 @@
 #include <gtk/gtk.h>
 #include <gdk/gdkx.h>
 #include <SDL2/SDL.h>
+#include <X11/Xutil.h>
 #include <stdint.h>
+#include <string.h>
 
 static GtkWidget *window, *status_title_label, *status_fps_label, *volume_slider, *game_area, *recent_menu, *load_root;
 static GtkWidget *menu_bar_widget, *status_bar_widget;
@@ -134,6 +136,17 @@ static SDL_Keycode sdl_keycode_from_gdk(guint keyval) {
 
 static gboolean game_key_event(GtkWidget *widget, GdkEventKey *event, gpointer data) {
   (void)widget; (void)data;
+  /*
+   * The drawing area owns keyboard focus while emulation is running.  Handle
+   * F11 here instead of relying on the window accelerator phase: depending
+   * on the X11 window manager, the embedded SDL child can consume that phase
+   * before GTK dispatches the accelerator.  Returning TRUE also prevents a
+   * second activation from toggling fullscreen straight back off.
+   */
+  if (event->type == GDK_KEY_PRESS && event->keyval == GDK_KEY_F11) {
+    action = FULLSCREEN;
+    return TRUE;
+  }
   SDL_Keycode keycode = sdl_keycode_from_gdk(event->keyval);
   SDL_Scancode scancode = SDL_GetScancodeFromKey(keycode);
   if (scancode == SDL_SCANCODE_UNKNOWN || scancode >= SDL_NUM_SCANCODES) return FALSE;
@@ -334,14 +347,75 @@ void swanium_linux_menu_window_position(int *x, int *y) {
 }
 int swanium_linux_menu_menu_min_width(void) { int minimum = 0, natural = 0; if (menu_bar_widget) gtk_widget_get_preferred_width(menu_bar_widget, &minimum, &natural); return minimum; }
 int swanium_linux_menu_status_min_width(void) { int minimum = 0, natural = 0; if (status_bar_widget) gtk_widget_get_preferred_width(status_bar_widget, &minimum, &natural); return minimum; }
+int swanium_linux_menu_fullscreen_active(void) {
+  GdkWindow *native = window ? gtk_widget_get_window(window) : NULL;
+  return native && (gdk_window_get_state(native) & GDK_WINDOW_STATE_FULLSCREEN) != 0;
+}
+
+static void request_x11_fullscreen(gboolean enabled) {
+  GdkWindow *native = window ? gtk_widget_get_window(window) : NULL;
+  GdkDisplay *gdk_display = native ? gdk_window_get_display(native) : NULL;
+  if (!native || !GDK_IS_X11_DISPLAY(gdk_display)) return;
+
+  Display *display = gdk_x11_display_get_xdisplay(gdk_display);
+  Window xid = gdk_x11_window_get_xid(native);
+  if (enabled) {
+    XSizeHints hints;
+    long supplied = 0;
+    if (XGetWMNormalHints(display, xid, &hints, &supplied)) {
+      hints.flags &= ~(PMinSize | PMaxSize | PBaseSize);
+      XSetWMNormalHints(display, xid, &hints);
+    }
+  }
+  Atom wm_state = XInternAtom(display, "_NET_WM_STATE", False);
+  Atom fullscreen = XInternAtom(display, "_NET_WM_STATE_FULLSCREEN", False);
+  XEvent event;
+  memset(&event, 0, sizeof event);
+  event.xclient.type = ClientMessage;
+  event.xclient.window = xid;
+  event.xclient.message_type = wm_state;
+  event.xclient.format = 32;
+  event.xclient.data.l[0] = enabled ? 1 : 0; /* _NET_WM_STATE_ADD / REMOVE */
+  event.xclient.data.l[1] = fullscreen;
+  event.xclient.data.l[3] = 1; /* normal application */
+  XSendEvent(display, DefaultRootWindow(display), False,
+             SubstructureRedirectMask | SubstructureNotifyMask, &event);
+  XFlush(display);
+}
+
 void swanium_linux_menu_fullscreen(int enabled) {
   fullscreen_enabled = enabled != 0;
   if (fullscreen_enabled) {
+    /*
+     * resize_for_frame pins the top-level window to the selected integer
+     * scale.  Window managers may honour those maximum-size hints before
+     * applying the _NET_WM_STATE_FULLSCREEN request, leaving the GTK window
+     * at its normal size.  Drop the hints before asking GTK to fullscreen it;
+     * they are restored by resize_for_frame after leaving fullscreen.
+     */
+    if (resize_lock_source) {
+      g_source_remove(resize_lock_source);
+      resize_lock_source = 0;
+    }
+    GdkGeometry geometry = {0};
+    geometry.min_width = 1;
+    geometry.min_height = 1;
+    gtk_window_set_geometry_hints(GTK_WINDOW(window), NULL, &geometry,
+                                  GDK_HINT_MIN_SIZE);
+    gtk_window_set_resizable(GTK_WINDOW(window), TRUE);
     gtk_window_fullscreen(GTK_WINDOW(window));
   } else {
     gtk_window_unfullscreen(GTK_WINDOW(window));
     resize_for_frame();
   }
+  request_x11_fullscreen(fullscreen_enabled);
+  /*
+   * This frontend drives GTK with gtk_main_iteration() rather than gtk_main.
+   * Flush the EWMH fullscreen request now; otherwise it can remain queued
+   * while the SDL render loop continues and GNOME only shows the resizable
+   * window controls instead of entering fullscreen.
+   */
+  gdk_display_flush(gdk_display_get_default());
 }
 void swanium_linux_menu_state(int paused, int scale, int fullscreen, int renderer) { syncing_menu = TRUE; gtk_menu_item_set_label(GTK_MENU_ITEM(pause_item), paused ? "Resume" : "Pause"); gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(scale_items[CLAMP(scale, 1, 4) - 1]), TRUE); gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(fullscreen_item), fullscreen != 0); gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(renderer_items[CLAMP(renderer, 0, 1)]), TRUE); syncing_menu = FALSE; }
 int swanium_linux_menu_volume(void) { return volume_slider ? (int)gtk_range_get_value(GTK_RANGE(volume_slider)) : 100; }
