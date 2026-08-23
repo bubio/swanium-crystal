@@ -2,6 +2,7 @@
 #include <gdk/gdkx.h>
 #include <SDL2/SDL.h>
 #include <X11/Xutil.h>
+#include <X11/Xatom.h>
 #include <stdint.h>
 #include <string.h>
 
@@ -54,13 +55,43 @@ static void set_window_icon(GtkWindow *gtk_window) {
   g_free(executable);
 }
 
-/* GTK keeps the requested icon until realization. Publish it explicitly once
- * the X11 window exists, so the window manager receives _NET_WM_ICON even
- * when no desktop launcher has associated this process with an application. */
+/* GTK keeps the requested icon until realization. Publish a compact ARGB
+ * version once the X11 window exists, so the window manager receives
+ * _NET_WM_ICON even when no desktop launcher has associated this process
+ * with an application. */
 static void publish_window_icon(GtkWindow *gtk_window) {
   GdkWindow *native = gtk_widget_get_window(GTK_WIDGET(gtk_window));
   GdkPixbuf *icon = gtk_window_get_icon(gtk_window);
-  if (native && icon) gdk_window_set_icon(native, NULL, icon);
+  if (!native || !icon || !GDK_IS_X11_WINDOW(native)) return;
+
+  GdkPixbuf *scaled = gdk_pixbuf_scale_simple(icon, 256, 256, GDK_INTERP_BILINEAR);
+  if (!scaled) return;
+  const int width = gdk_pixbuf_get_width(scaled);
+  const int height = gdk_pixbuf_get_height(scaled);
+  const int channels = gdk_pixbuf_get_n_channels(scaled);
+  const gboolean has_alpha = gdk_pixbuf_get_has_alpha(scaled);
+  const int rowstride = gdk_pixbuf_get_rowstride(scaled);
+  const guchar *pixels = gdk_pixbuf_get_pixels(scaled);
+  unsigned long *property = g_new(unsigned long, (gsize)width * height + 2);
+  property[0] = (unsigned long)width;
+  property[1] = (unsigned long)height;
+  for (int y = 0; y < height; y++) {
+    for (int x = 0; x < width; x++) {
+      const guchar *pixel = pixels + y * rowstride + x * channels;
+      const unsigned long alpha = has_alpha ? pixel[3] : 0xff;
+      property[2 + y * width + x] = (alpha << 24) | ((unsigned long)pixel[0] << 16) |
+                                  ((unsigned long)pixel[1] << 8) | pixel[2];
+    }
+  }
+
+  GdkDisplay *gdk_display = gdk_window_get_display(native);
+  Display *display = gdk_x11_display_get_xdisplay(gdk_display);
+  Atom net_wm_icon = XInternAtom(display, "_NET_WM_ICON", False);
+  XChangeProperty(display, gdk_x11_window_get_xid(native), net_wm_icon, XA_CARDINAL, 32,
+                  PropModeReplace, (unsigned char *)property, width * height + 2);
+  XFlush(display);
+  g_free(property);
+  g_object_unref(scaled);
 }
 
 static void activate(GtkWidget *item, gpointer data) {
