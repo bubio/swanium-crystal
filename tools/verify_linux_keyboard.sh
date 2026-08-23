@@ -18,10 +18,16 @@ pid=$!
 attempt=0
 window=
 while [ "$attempt" -lt 100 ]; do
-  # Background-launched windows can be reported Iconic by the surrounding
-  # desktop automation session even though their X11 children are mapped.
-  # The renderer-ready title is the reliable synchronization point here.
-  window=$(xdotool search --name "^$title$" 2>/dev/null | head -n 1 || true)
+  # SDL_CreateWindowFrom gives its X11 child the GTK title as well. Send input
+  # to the GTK top-level only: it owns focus and forwards key events to SDL.
+  # Choosing the first title match is racy because either window may appear
+  # first in xdotool's result set.
+  for candidate in $(xdotool search --name "^$title$" 2>/dev/null || true); do
+    if xprop -id "$candidate" WM_STATE 2>/dev/null | grep -q 'window state:'; then
+      window=$candidate
+      break
+    fi
+  done
   [ -n "$window" ] && break
   attempt=$((attempt + 1))
   sleep 0.01
