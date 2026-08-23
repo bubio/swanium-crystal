@@ -4,7 +4,7 @@
 set -eu
 
 output=${1:-bin/swanium-crystal}
-root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 mkdir -p "$(dirname "$output")"
 object="$root/bin/linux_menu.o"
 mkdir -p "$(dirname "$object")"

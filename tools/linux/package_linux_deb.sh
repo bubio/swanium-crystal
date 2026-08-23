@@ -3,7 +3,7 @@ set -eu
 
 binary=${1:?usage: package_linux_deb.sh BINARY OUTPUT_DEB}
 output=${2:?usage: package_linux_deb.sh BINARY OUTPUT_DEB}
-root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 version=$(sed -n 's/^version: *//p' "$root/shard.yml" | head -n 1)
 architecture=$(dpkg --print-architecture)
 stage=$(mktemp -d)

@@ -6,7 +6,8 @@ on:
     paths:
       - "src/**"
       - "spec/**"
-      - "tools/**"
+      - "tools/common/**"
+      - "tools/windows/**"
       - "mise.toml"
       - "mise.lock"
       - "shard.yml"
@@ -18,7 +19,8 @@ on:
     paths:
       - "src/**"
       - "spec/**"
-      - "tools/**"
+      - "tools/common/**"
+      - "tools/windows/**"
       - "mise.toml"
       - "mise.lock"
       - "shard.yml"
@@ -73,7 +75,7 @@ jobs:
           crystal spec
       - name: Build Windows application
         shell: pwsh
-        run: pwsh -NoProfile -File tools/build_windows.ps1
+        run: pwsh -NoProfile -File tools/windows/build_windows.ps1
       - name: Verify executable and runtime payload
         shell: pwsh
         run: |
@@ -83,12 +85,12 @@ jobs:
           dumpbin /headers bin\swanium-crystal.exe | Select-String 'Windows GUI'
       - name: Run copyright-free headless fixture
         shell: pwsh
-        run: crystal run tools/run_headless_fixture.cr -- bin\swanium-crystal.exe
+        run: crystal run tools/common/run_headless_fixture.cr -- bin\swanium-crystal.exe
       - name: Package Windows application
         shell: pwsh
         run: |
           $version = (Select-String '^version: *(.+)$' shard.yml).Matches[0].Groups[1].Value
-          pwsh -NoProfile -File tools/package_windows.ps1 -Executable bin\swanium-crystal.exe -Output "dist\Swanium-Crystal-$version-windows-${{ matrix.arch }}.zip"
+          pwsh -NoProfile -File tools/windows/package_windows.ps1 -Executable bin\swanium-crystal.exe -Output "dist\Swanium-Crystal-$version-windows-${{ matrix.arch }}.zip"
       - name: Upload Windows application artifact
         if: github.event_name != 'release'
         uses: actions/upload-artifact@v4

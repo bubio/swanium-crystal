@@ -7,7 +7,7 @@ on:
       - "src/**"
       - "spec/**"
       - "assets/**"
-      - "tools/**"
+      - "tools/linux/**"
       - "mise.toml"
       - "mise.lock"
       - "shard.yml"
@@ -19,7 +19,7 @@ on:
       - "src/**"
       - "spec/**"
       - "assets/**"
-      - "tools/**"
+      - "tools/linux/**"
       - "mise.toml"
       - "mise.lock"
       - "shard.yml"
@@ -67,17 +67,17 @@ jobs:
           mise run spec
           mise run build-linux
       - name: Verify GTK3 X11 child-window rendering
-        run: xvfb-run -a sh tools/with_openbox.sh mise run linux-native-probe
+        run: xvfb-run -a sh tools/linux/with_openbox.sh mise run linux-native-probe
       - name: Verify product SDL_CreateWindowFrom integration
-        run: xvfb-run -a sh tools/with_openbox.sh mise run linux-sdl-smoke
+        run: xvfb-run -a sh tools/linux/with_openbox.sh mise run linux-sdl-smoke
       - name: Verify product video, input polling, and audio queue
-        run: xvfb-run -a sh tools/with_openbox.sh mise run linux-video-smoke
+        run: xvfb-run -a sh tools/linux/with_openbox.sh mise run linux-video-smoke
       - name: Verify ROM loading, orientation, state, and cartridge persistence
-        run: xvfb-run -a sh tools/with_openbox.sh mise run linux-rom-smoke
+        run: xvfb-run -a sh tools/linux/with_openbox.sh mise run linux-rom-smoke
       - name: Verify keyboard delivery to the SDL child wrapper
-        run: xvfb-run -a sh tools/with_openbox.sh mise run linux-keyboard-smoke
+        run: xvfb-run -a sh tools/linux/with_openbox.sh mise run linux-keyboard-smoke
       - name: Verify no-ROM launcher and window-manager close
-        run: xvfb-run -a sh tools/with_openbox.sh mise run linux-launcher-smoke
+        run: xvfb-run -a sh tools/linux/with_openbox.sh mise run linux-launcher-smoke
       - name: Verify dynamic window-system dependencies
         run: |
           ldd bin/swanium-crystal | grep 'libSDL2-2.0.so.0'

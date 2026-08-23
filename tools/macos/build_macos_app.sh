@@ -11,7 +11,7 @@ fi
 
 app=${1:-"bin/Swanium Crystal.app"}
 mode=${2:-release}
-root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 menu_object="$root/bin/macos_menu.o"
 executable="$app/Contents/MacOS/swanium-crystal"
 
@@ -33,10 +33,10 @@ rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$(dirname "$menu_object")"
 cp "$root/tools/macos/Info.plist" "$app/Contents/Info.plist"
 install -m 644 "$root/LICENSE" "$app/Contents/Resources/LICENSE"
-sh "$root/tools/build_macos_icon.sh" "$root/assets/macos/AppIcon.png" "$app/Contents/Resources/AppIcon.icns"
-sh "$root/tools/build_macos_menu.sh" "$menu_object"
+sh "$root/tools/macos/build_macos_icon.sh" "$root/assets/macos/AppIcon.png" "$app/Contents/Resources/AppIcon.icns"
+sh "$root/tools/macos/build_macos_menu.sh" "$menu_object"
 
 # shellcheck disable=SC2086
 mise exec -- crystal build $crystal_flags --link-flags "$menu_object -framework Cocoa -framework UniformTypeIdentifiers -Wl,-headerpad_max_install_names" "$root/src/swanium.cr" -o "$executable"
-sh "$root/tools/bundle_macos_dependencies.sh" "$app"
+sh "$root/tools/macos/bundle_macos_dependencies.sh" "$app"
 codesign --force --deep --sign - "$app"

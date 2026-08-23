@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 output=${1:-"$root/bin/linux-native-wayland-probe"}
 pkg_config_path=${SDL3_PKG_CONFIG_PATH:-}
 if [ -n "$pkg_config_path" ]; then

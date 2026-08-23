@@ -3,7 +3,7 @@ param(
   [Parameter(Mandatory = $true)][string]$Output
 )
 $ErrorActionPreference = "Stop"
-$root = Split-Path -Parent $PSScriptRoot
+$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $executablePath = Join-Path $root $Executable
 $sourceDirectory = Split-Path -Parent $executablePath
 $outputPath = Join-Path $root $Output

@@ -5,7 +5,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$root = Split-Path -Parent $PSScriptRoot
+$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) {
   $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
@@ -51,7 +51,7 @@ if (-not $compiler -or -not (Test-Path $compiler)) { throw "cl.exe was not found
 & $compiler /nologo /W4 /WX /utf-8 /MT /I$include /c (Join-Path $root "src\swanium\frontend\windows_menu.c") /Fo$object
 if ($LASTEXITCODE -ne 0) { throw "Compiling the Win32 frontend failed" }
 
-& (Join-Path $root "tools\build_windows_icon.ps1") -Source (Join-Path $root "assets\macos\AppIcon.png") -Output $icon
+& (Join-Path $root "tools\windows\build_windows_icon.ps1") -Source (Join-Path $root "assets\macos\AppIcon.png") -Output $icon
 $escapedIcon = $icon.Replace('\', '/').Replace('"', '""')
 [IO.File]::WriteAllText($resourceScript, "1 ICON `"$escapedIcon`"`r`n", [Text.UTF8Encoding]::new($false))
 $resourceCompiler = (Get-Command rc.exe -ErrorAction SilentlyContinue).Source

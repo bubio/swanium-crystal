@@ -6,7 +6,7 @@ set -eu
 binary=${1:?usage: package_linux_appimage.sh BINARY OUTPUT_APPIMAGE}
 output=${2:?usage: package_linux_appimage.sh BINARY OUTPUT_APPIMAGE}
 : "${LINUXDEPLOY:?set LINUXDEPLOY to linuxdeploy}"
-root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 install -D -m 755 "$binary" "$stage/usr/bin/swanium-crystal"

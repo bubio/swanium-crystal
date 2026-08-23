@@ -3,7 +3,7 @@ set -eu
 
 binary=${1:?usage: package_linux_rpm.sh BINARY OUTPUT_RPM}
 output=${2:?usage: package_linux_rpm.sh BINARY OUTPUT_RPM}
-root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 version=$(sed -n 's/^version: *//p' "$root/shard.yml" | head -n 1)
 top=$(mktemp -d)
 trap 'rm -rf "$top"' EXIT
