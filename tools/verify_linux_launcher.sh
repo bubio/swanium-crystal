@@ -47,6 +47,11 @@ while [ "$run" -le 3 ]; do
     exit 1
   fi
 
+  if ! xprop -id "$window" _NET_WM_ICON 2>/dev/null | grep -q '_NET_WM_ICON(CARDINAL)'; then
+    echo "launcher window did not publish the Swanium Crystal icon on run $run" >&2
+    exit 1
+  fi
+
   count=$(xwininfo -root -tree 2>/dev/null | grep -F "\"$title\"" | grep -F -c "(\"$window_class\"" || true)
   if [ "$count" -ne 1 ]; then
     echo "expected one launcher application window, found $count on run $run" >&2

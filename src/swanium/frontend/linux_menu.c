@@ -25,6 +25,35 @@ enum { OPEN_ROM = 1, PAUSE = 4, RESET = 5, SCALE_1 = 11, FULLSCREEN = 20,
        RENDER_NEAREST = 31, RENDER_LINEAR = 32, ABOUT = 41, SETTINGS = 42,
        QUIT = 43, SAVE_STATE_BASE = 100, LOAD_STATE_BASE = 200, RECENT_BASE = 300, CLEAR_RECENT = 310 };
 
+/*
+ * The desktop launcher supplies the shell icon, but it does not set
+ * _NET_WM_ICON on this GTK top-level window.  X11 window managers therefore
+ * fall back to their generic X icon unless we set one here.  Prefer the
+ * installed icon-theme entry and retain paths that also work for an AppImage
+ * and for a binary launched from this checkout.
+ */
+static void set_window_icon(GtkWindow *gtk_window) {
+  gtk_window_set_icon_name(gtk_window, "swanium-crystal");
+
+  gchar *executable = g_file_read_link("/proc/self/exe", NULL);
+  gchar *executable_dir = executable ? g_path_get_dirname(executable) : NULL;
+  gchar *installed_icon = executable_dir ? g_build_filename(executable_dir, "../share/icons/hicolor/1024x1024/apps/swanium-crystal.png", NULL) : NULL;
+  gchar *checkout_icon = executable_dir ? g_build_filename(executable_dir, "../assets/macos/AppIcon.png", NULL) : NULL;
+  const gchar *candidates[] = {installed_icon, checkout_icon, "assets/macos/AppIcon.png", NULL};
+
+  for (int index = 0; candidates[index]; index++) {
+    if (!g_file_test(candidates[index], G_FILE_TEST_IS_REGULAR)) continue;
+    GError *error = NULL;
+    if (gtk_window_set_icon_from_file(gtk_window, candidates[index], &error)) break;
+    g_clear_error(&error);
+  }
+
+  g_free(checkout_icon);
+  g_free(installed_icon);
+  g_free(executable_dir);
+  g_free(executable);
+}
+
 static void activate(GtkWidget *item, gpointer data) {
   if (syncing_menu) return;
   action = GPOINTER_TO_INT(data);
@@ -191,6 +220,7 @@ void *swanium_linux_menu_build(const char *title, int volume, int initial_scale,
     return NULL;
   }
   window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
+  set_window_icon(GTK_WINDOW(window));
   gtk_window_set_resizable(GTK_WINDOW(window), FALSE);
   if (SDL_WINDOWPOS_ISCENTERED(x) && SDL_WINDOWPOS_ISCENTERED(y))
     gtk_window_set_position(GTK_WINDOW(window), GTK_WIN_POS_CENTER);
@@ -488,6 +518,7 @@ void swanium_linux_menu_settings(void) {
     return;
   }
   settings_window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
+  set_window_icon(GTK_WINDOW(settings_window));
   gtk_window_set_title(GTK_WINDOW(settings_window), "Swanium Crystal Settings");
   gtk_window_set_default_size(GTK_WINDOW(settings_window), 480, 520);
   gtk_window_set_transient_for(GTK_WINDOW(settings_window), GTK_WINDOW(window));
