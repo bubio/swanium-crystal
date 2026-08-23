@@ -54,7 +54,13 @@ jobs:
               "Swanium-Crystal-${VERSION}-macos-arm64.zip" | \
               "Swanium-Crystal-${VERSION}-macos-x86_64.zip" | \
               "Swanium-Crystal-${VERSION}-windows-x86_64.zip" | \
-              "Swanium-Crystal-${VERSION}-windows-arm64.zip") ;;
+              "Swanium-Crystal-${VERSION}-windows-arm64.zip" | \
+              "swanium-crystal-${VERSION}-linux-amd64.deb" | \
+              "swanium-crystal-${VERSION}-linux-arm64.deb" | \
+              "swanium-crystal-${VERSION}-linux-x86_64.rpm" | \
+              "swanium-crystal-${VERSION}-linux-aarch64.rpm" | \
+              "Swanium-Crystal-${VERSION}-linux-x86_64.AppImage" | \
+              "Swanium-Crystal-${VERSION}-linux-aarch64.AppImage") ;;
               *) echo "Unexpected release asset name: $(basename "$asset")" >&2; exit 1 ;;
             esac
           done

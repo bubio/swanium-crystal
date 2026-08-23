@@ -14,6 +14,7 @@ mkdir -p "$stage/swanium-crystal-$version"
 install -D -m 755 "$binary" "$stage/swanium-crystal-$version/usr/bin/swanium-crystal"
 install -D -m 644 "$root/assets/macos/AppIcon.png" "$stage/swanium-crystal-$version/usr/share/icons/hicolor/1024x1024/apps/swanium-crystal.png"
 install -D -m 644 "$root/tools/linux/swanium-crystal.desktop" "$stage/swanium-crystal-$version/usr/share/applications/swanium-crystal.desktop"
+install -D -m 644 "$root/LICENSE" "$stage/swanium-crystal-$version/usr/share/doc/swanium-crystal/LICENSE"
 tar -C "$stage" -czf "$archive" "swanium-crystal-$version"
 rm -rf "$stage"
 cat > "$top/SPECS/swanium-crystal.spec" <<EOF
@@ -34,6 +35,7 @@ cp -a usr %{buildroot}/
 /usr/bin/swanium-crystal
 /usr/share/applications/swanium-crystal.desktop
 /usr/share/icons/hicolor/1024x1024/apps/swanium-crystal.png
+%license /usr/share/doc/swanium-crystal/LICENSE
 EOF
 rpmbuild -bb \
   --define "_topdir $top" \

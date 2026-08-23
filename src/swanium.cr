@@ -7,6 +7,7 @@ require "./swanium/frontend/input_bindings"
 require "./swanium/frontend/video_test_pattern"
 require "./swanium/frontend/native_controls"
 require "./swanium/platform/sdl"
+require "./swanium/platform/rom_loader"
 require "./swanium/platform/state_store"
 
 module Swanium
@@ -51,9 +52,7 @@ module Swanium
     elsif rom_smoke_path && (video_demo || video_smoke || sdl_smoke || headless_frames)
       raise ArgumentError.new("--rom-smoke cannot be combined with another run mode")
     elsif path = rom_smoke_path
-      extension = File.extname(path).downcase
-      raise ArgumentError.new("ROM must use the .ws or .wsc extension") unless extension.in?(".ws", ".wsc")
-      cartridge = Core::CartridgeImage.from_bytes(File.read(path).to_slice)
+      cartridge = Platform::RomLoader.load(path)
       title = File.basename(path)
       Platform::Sdl.play(cartridge, title, 30_u32, verify_state_roundtrip: true)
       state_store = Platform::StateStore.default
@@ -67,16 +66,14 @@ module Swanium
       puts "#{title}: ROM integration smoke passed"
     elsif path = rom_path
       if frames = headless_frames
-        extension = File.extname(path).downcase
-        raise ArgumentError.new("ROM must use the .ws or .wsc extension") unless extension.in?(".ws", ".wsc")
-        rom = File.read(path).to_slice
-        cartridge = Core::CartridgeImage.from_bytes(rom)
+        cartridge = Platform::RomLoader.load(path)
         title = File.basename(path)
         bus = Core::WonderSwanBus.from_cartridge(cartridge)
         machine = Core::Machine.new
         machine.reset(bus)
         frames.times do |frame|
           machine.run_wonder_swan_frame(bus)
+          machine.apu.drain_samples
           if opcode = machine.cpu.fault_opcode
             raise "#{title}: unsupported CPU opcode 0x#{opcode.to_s(16).rjust(2, '0')} during frame #{frame + 1}"
           end
@@ -85,17 +82,7 @@ module Swanium
       else
         session = Platform::Sdl.open_window_session
         begin
-          current_path = path
-          loop do
-            extension = File.extname(current_path).downcase
-            raise ArgumentError.new("ROM must use the .ws or .wsc extension") unless extension.in?(".ws", ".wsc")
-            Platform::StateStore.default.record_recent_rom(current_path)
-            cartridge = Core::CartridgeImage.from_bytes(File.read(current_path).to_slice)
-            title = File.basename(current_path)
-            next_path = Platform::Sdl.play(cartridge, title, session: session)
-            break unless next_path
-            current_path = next_path
-          end
+          run_gui_cartridges(session, path)
         ensure
           Platform::Sdl.close_window_session(session)
         end
@@ -111,16 +98,23 @@ module Swanium
       # window open and let its Open ROM menu action select a cartridge.
       session = Platform::Sdl.open_window_session
       begin
-        current_path = Platform::Sdl.launcher(session)
-        while path = current_path
-          extension = File.extname(path).downcase
-          raise ArgumentError.new("ROM must use the .ws or .wsc extension") unless extension.in?(".ws", ".wsc")
-          Platform::StateStore.default.record_recent_rom(path)
-          cartridge = Core::CartridgeImage.from_bytes(File.read(path).to_slice)
-          current_path = Platform::Sdl.play(cartridge, File.basename(path), session: session)
-        end
+        run_gui_cartridges(session, Platform::Sdl.launcher(session))
       ensure
         Platform::Sdl.close_window_session(session)
+      end
+    end
+  end
+
+  private def self.run_gui_cartridges(session : Platform::Sdl::WindowSession, initial_path : String?) : Nil
+    current_path = initial_path
+    while path = current_path
+      begin
+        cartridge = Platform::RomLoader.load(path)
+        Platform::StateStore.default.record_recent_rom(path)
+        current_path = Platform::Sdl.play(cartridge, File.basename(path), session: session)
+      rescue ex : ArgumentError | File::Error | Core::SaveStateError
+        session.controls.show_error(ex.message || "Unable to open ROM")
+        current_path = Platform::Sdl.launcher(session)
       end
     end
   end

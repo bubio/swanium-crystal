@@ -161,6 +161,7 @@ module Swanium
         return nil unless bus.has_save_ram?
         destination = cartridge_save_path(cartridge_id)
         write_atomically(destination, bus.save_ram_snapshot)
+        bus.mark_cartridge_save_clean
         destination
       end
 

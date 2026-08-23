@@ -1,4 +1,5 @@
 require "file_utils"
+require "../src/swanium/core/sha256"
 
 # Generates copyright-free horizontal and vertical WonderSwan cartridges and
 # runs the real Linux frontend for a bounded number of frames. The footer asks
@@ -24,6 +25,7 @@ begin
     rom[footer + 11] = 1_u8 # 8 KiB SRAM.
     rom[footer + 12] = vertical ? 1_u8 : 0_u8
     File.open(path, "wb") { |file| file.write(rom) }
+    identity = Swanium::Core::Sha256.hexdigest(rom)
 
     environment = {
       "XDG_STATE_HOME"  => state_root,
@@ -32,7 +34,7 @@ begin
     status = Process.run(binary, ["--rom-smoke", path], env: environment)
     raise "#{name} ROM integration smoke failed with exit status #{status.exit_code}" unless status.success?
 
-    save = File.join(state_root, "swanium-crystal", "saves", "#{name}.sav")
+    save = File.join(state_root, "swanium-crystal", "saves", "#{identity}.sav")
     saved = File.read(save).to_slice
     unless saved.size == 8 * 1024 && saved[0] == 0x5A_u8
       raise "#{name} cartridge save did not preserve the state-round-trip marker"

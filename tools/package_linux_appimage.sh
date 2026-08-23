@@ -21,5 +21,6 @@ else
 fi
 install -D -m 644 "$icon" "$stage/usr/share/icons/hicolor/512x512/apps/swanium-crystal.png"
 install -D -m 644 "$root/tools/linux/swanium-crystal.desktop" "$stage/usr/share/applications/swanium-crystal.desktop"
+install -D -m 644 "$root/LICENSE" "$stage/usr/share/doc/swanium-crystal/LICENSE"
 mkdir -p "$(dirname "$output")"
 OUTPUT="$output" "$LINUXDEPLOY" --appdir "$stage" --desktop-file "$root/tools/linux/swanium-crystal.desktop" --icon-file "$icon" --output appimage

@@ -297,7 +297,26 @@ void swanium_linux_menu_present(void) {
 }
 void swanium_linux_menu_pump(void) { while (gtk_events_pending()) gtk_main_iteration(); }
 int swanium_linux_menu_take_action(void) { int result = action; action = 0; return result; }
-char *swanium_linux_menu_open_rom(void) { GtkWidget *dialog = gtk_file_chooser_dialog_new("Open ROM", GTK_WINDOW(window), GTK_FILE_CHOOSER_ACTION_OPEN, "Cancel", GTK_RESPONSE_CANCEL, "Open", GTK_RESPONSE_ACCEPT, NULL); if (gtk_dialog_run(GTK_DIALOG(dialog)) == GTK_RESPONSE_ACCEPT) { g_free(opened_path); opened_path = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(dialog)); } gtk_widget_destroy(dialog); if (game_area) gtk_widget_grab_focus(game_area); return opened_path; }
+char *swanium_linux_menu_open_rom(void) {
+  GtkWidget *dialog = gtk_file_chooser_dialog_new("Open ROM", GTK_WINDOW(window), GTK_FILE_CHOOSER_ACTION_OPEN,
+                                                   "Cancel", GTK_RESPONSE_CANCEL, "Open", GTK_RESPONSE_ACCEPT, NULL);
+  GtkFileFilter *filter = gtk_file_filter_new();
+  gtk_file_filter_set_name(filter, "WonderSwan ROM (*.ws, *.wsc)");
+  gtk_file_filter_add_pattern(filter, "*.ws");
+  gtk_file_filter_add_pattern(filter, "*.wsc");
+  gtk_file_filter_add_pattern(filter, "*.WS");
+  gtk_file_filter_add_pattern(filter, "*.WSC");
+  gtk_file_chooser_add_filter(GTK_FILE_CHOOSER(dialog), filter);
+  char *selected = NULL;
+  if (gtk_dialog_run(GTK_DIALOG(dialog)) == GTK_RESPONSE_ACCEPT)
+    selected = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(dialog));
+  gtk_widget_destroy(dialog);
+  if (game_area) gtk_widget_grab_focus(game_area);
+  if (!selected) return NULL;
+  g_free(opened_path);
+  opened_path = selected;
+  return opened_path;
+}
 void swanium_linux_menu_status(const char *title, const char *fps) {
   if (status_title_label) gtk_label_set_text(GTK_LABEL(status_title_label), title);
   if (status_fps_label) gtk_label_set_text(GTK_LABEL(status_fps_label), fps);

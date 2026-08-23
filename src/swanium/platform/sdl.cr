@@ -10,44 +10,45 @@ module Swanium
     # SDL stays behind this small, checked interface. The emulator core never
     # depends on the C API directly.
     module Sdl
-      WINDOWPOS_CENTERED         = 0x2FFF0000_i32
-      INIT_VIDEO                 = 0x00000020_u32
-      INIT_AUDIO                 = 0x00000010_u32
-      INIT_GAMECONTROLLER        = 0x00002000_u32
-      WINDOW_SHOWN               = 0x00000004_u32
-      WINDOW_HIDDEN              = 0x00000008_u32
-      WINDOW_FULLSCREEN_DESKTOP  = 0x00001001_u32
-      RENDERER_ACCELERATED       = 0x00000002_u32
-      TEXTUREACCESS_STREAMING    =              1
-      PIXELFORMAT_RGBA32         =  376840196_u32 # ABGR8888 on little-endian hosts
-      AUDIO_FRAMES_PER_BUFFER    =        256_u16
-      AUDIO_PREROLL_FRAMES       =              3
-      AUDIO_MAX_QUEUE_BYTES      =      9_600_u32 # 100 ms at 24 kHz stereo S16
-      AUDIO_ALLOW_RATE_CHANGE    =           0x01
-      AUDIO_ALLOW_SAMPLES_CHANGE =           0x08
-      FRAME_RATE                 = Core::Apu::MASTER_CLOCK.to_f64 / Core::Machine::CYCLES_PER_FRAME.to_f64
-      EVENT_QUIT                 =  0x100_u32
-      EVENT_KEYDOWN              =  0x300_u32
-      EVENT_JOYSTICK_ADDED       =  0x605_u32
-      EVENT_JOYSTICK_REMOVED     =  0x606_u32
-      EVENT_CONTROLLER_ADDED     =  0x653_u32
-      EVENT_CONTROLLER_REMOVED   =  0x654_u32
-      PAD_DEAD_ZONE              = 16_000_i16
-      PAD_LEFT_X                 =          0
-      PAD_LEFT_Y                 =          1
-      PAD_RIGHT_X                =          2
-      PAD_RIGHT_Y                =          3
-      PAD_A                      =          0
-      PAD_B                      =          1
-      PAD_START                  =          6
-      PAD_DPAD_UP                =         11
-      PAD_DPAD_DOWN              =         12
-      PAD_DPAD_LEFT              =         13
-      PAD_DPAD_RIGHT             =         14
-      HAT_UP                     =    0x01_u8
-      HAT_RIGHT                  =    0x02_u8
-      HAT_DOWN                   =    0x04_u8
-      HAT_LEFT                   =    0x08_u8
+      WINDOWPOS_CENTERED           = 0x2FFF0000_i32
+      INIT_VIDEO                   = 0x00000020_u32
+      INIT_AUDIO                   = 0x00000010_u32
+      INIT_GAMECONTROLLER          = 0x00002000_u32
+      WINDOW_SHOWN                 = 0x00000004_u32
+      WINDOW_HIDDEN                = 0x00000008_u32
+      WINDOW_FULLSCREEN_DESKTOP    = 0x00001001_u32
+      RENDERER_ACCELERATED         = 0x00000002_u32
+      TEXTUREACCESS_STREAMING      =              1
+      PIXELFORMAT_RGBA32           =  376840196_u32 # ABGR8888 on little-endian hosts
+      AUDIO_FRAMES_PER_BUFFER      =        256_u16
+      AUDIO_PREROLL_FRAMES         =              3
+      AUDIO_MAX_QUEUE_BYTES        =      9_600_u32 # 100 ms at 24 kHz stereo S16
+      AUDIO_ALLOW_RATE_CHANGE      =           0x01
+      AUDIO_ALLOW_SAMPLES_CHANGE   =           0x08
+      CARTRIDGE_SAVE_FLUSH_SECONDS =          2_u64
+      FRAME_RATE                   = Core::Apu::MASTER_CLOCK.to_f64 / Core::Machine::CYCLES_PER_FRAME.to_f64
+      EVENT_QUIT                   =  0x100_u32
+      EVENT_KEYDOWN                =  0x300_u32
+      EVENT_JOYSTICK_ADDED         =  0x605_u32
+      EVENT_JOYSTICK_REMOVED       =  0x606_u32
+      EVENT_CONTROLLER_ADDED       =  0x653_u32
+      EVENT_CONTROLLER_REMOVED     =  0x654_u32
+      PAD_DEAD_ZONE                = 16_000_i16
+      PAD_LEFT_X                   =          0
+      PAD_LEFT_Y                   =          1
+      PAD_RIGHT_X                  =          2
+      PAD_RIGHT_Y                  =          3
+      PAD_A                        =          0
+      PAD_B                        =          1
+      PAD_START                    =          6
+      PAD_DPAD_UP                  =         11
+      PAD_DPAD_DOWN                =         12
+      PAD_DPAD_LEFT                =         13
+      PAD_DPAD_RIGHT               =         14
+      HAT_UP                       =    0x01_u8
+      HAT_RIGHT                    =    0x02_u8
+      HAT_DOWN                     =    0x04_u8
+      HAT_LEFT                     =    0x08_u8
       {% if flag?(:linux) %}
         GAME_WINDOW_FLAGS = WINDOW_HIDDEN
       {% else %}
@@ -415,14 +416,13 @@ module Swanium
               end
               if (event.type == EVENT_CONTROLLER_REMOVED || event.type == EVENT_JOYSTICK_REMOVED) && controller.try(&.attached?) == false
                 controller.not_nil!.close
-                controller = nil
+                controller = Controller.open_first
               end
               if event.type == EVENT_KEYDOWN
                 keyboard = pointerof(event).as(LibSDL::KeyboardEvent*).value
                 unless controls.capture_keyboard(keyboard.scancode)
-                  handle_debug_key(keyboard.scancode, keyboard.repeat, debugger, machine, bus, audio_device, "video-demo")
+                  handle_debug_key(keyboard.scancode, keyboard.repeat, controls, debugger, machine, bus, audio_device, "video-demo")
                 end
-                controls.update_state_slots("video-demo") if keyboard.scancode == SC_F5 && keyboard.repeat == 0_u8
               end
             end
             controls.pump
@@ -455,16 +455,10 @@ module Swanium
               check(LibSDL.set_texture_scale_mode(texture, renderer_mode))
             end
             if slot = controls.take_save_state_request
-              StateStore.default.save(machine, bus, "video-demo", slot)
-              controls.update_state_slots("video-demo")
+              save_state_with_feedback(controls, machine, bus, "video-demo", slot)
             end
             if slot = controls.take_load_state_request
-              begin
-                StateStore.default.load(machine, bus, "video-demo", slot)
-                LibSDL.clear_queued_audio(audio_device)
-              rescue ex : Core::SaveStateError | File::Error
-                controls.show_error(ex.message || "Unknown save-state error")
-              end
+              load_state_with_feedback(controls, machine, bus, "video-demo", slot, audio_device)
             end
             keys, escape = input_state(controller)
             if escape && fullscreen
@@ -552,9 +546,11 @@ module Swanium
         display_height = vertical ? Core::Ppu::SCREEN_WIDTH : Core::Ppu::SCREEN_HEIGHT
         rotated_rgba = vertical ? Bytes.new(Core::Ppu::SCREEN_WIDTH * Core::Ppu::SCREEN_HEIGHT * 4, 0_u8) : nil
         scale = active_session.scale
+        cartridge_save_ready = false
         begin
           controls.refresh_recent_roms
           StateStore.default.load_cartridge_save(bus, state_id, title)
+          cartridge_save_ready = true
           texture = LibSDL.create_texture(renderer, PIXELFORMAT_RGBA32, TEXTUREACCESS_STREAMING,
             display_width, display_height)
           raise SdlError.new(error_message) if texture.null?
@@ -584,6 +580,7 @@ module Swanium
           event = uninitialized LibSDL::Event
           running = true
           frequency = LibSDL.get_performance_frequency
+          last_cartridge_save = LibSDL.get_performance_counter
           frame_ticks = wonder_swan_frame_ticks(frequency)
           next_frame = LibSDL.get_performance_counter
           presented_frames = 0_u32
@@ -601,14 +598,13 @@ module Swanium
               end
               if (event.type == EVENT_CONTROLLER_REMOVED || event.type == EVENT_JOYSTICK_REMOVED) && controller.try(&.attached?) == false
                 controller.not_nil!.close
-                controller = nil
+                controller = Controller.open_first
               end
               if event.type == EVENT_KEYDOWN
                 keyboard = pointerof(event).as(LibSDL::KeyboardEvent*).value
                 unless controls.capture_keyboard(keyboard.scancode)
-                  handle_debug_key(keyboard.scancode, keyboard.repeat, debugger, machine, bus, audio_device, state_id)
+                  handle_debug_key(keyboard.scancode, keyboard.repeat, controls, debugger, machine, bus, audio_device, state_id)
                 end
-                controls.update_state_slots(state_id) if keyboard.scancode == SC_F5 && keyboard.repeat == 0_u8
               end
             end
             controls.pump
@@ -646,16 +642,10 @@ module Swanium
               check(LibSDL.set_texture_scale_mode(texture, renderer_mode))
             end
             if slot = controls.take_save_state_request
-              StateStore.default.save(machine, bus, state_id, slot)
-              controls.update_state_slots(state_id)
+              save_state_with_feedback(controls, machine, bus, state_id, slot)
             end
             if slot = controls.take_load_state_request
-              begin
-                StateStore.default.load(machine, bus, state_id, slot)
-                LibSDL.clear_queued_audio(audio_device)
-              rescue ex : Core::SaveStateError | File::Error
-                controls.show_error(ex.message || "Unknown save-state error")
-              end
+              load_state_with_feedback(controls, machine, bus, state_id, slot, audio_device)
             end
             if verify_state_roundtrip && presented_frames == 5_u32
               bus.write_u8(0x10000_u32, 0x5A_u8) if bus.has_save_ram?
@@ -715,6 +705,13 @@ module Swanium
             end
             controls.update_status(title, fps, debugger.paused)
             controls.update_menu_state(debugger.paused, scale, fullscreen, renderer_mode)
+            save_now = LibSDL.get_performance_counter
+            if bus.cartridge_save_dirty? && save_now - last_cartridge_save >= frequency * CARTRIDGE_SAVE_FLUSH_SECONDS
+              flush_cartridge_save(controls, bus, state_id)
+              # Throttle both successful writes and error reporting. A failed
+              # write remains dirty and is retried at the next interval.
+              last_cartridge_save = save_now
+            end
             sync_game_window_size(window)
             check(LibSDL.update_texture(texture, Pointer(Void).null, displayed_rgba.to_unsafe.as(Void*), display_width * 4))
             check(LibSDL.render_clear(renderer))
@@ -724,11 +721,14 @@ module Swanium
             next_frame = wait_for_next_frame(next_frame, frame_ticks, frequency)
           end
         ensure
-          StateStore.default.save_cartridge_save(bus, state_id)
-          LibSDL.close_audio_device(audio_device) unless audio_device == 0_u32
-          controller.try(&.close)
-          LibSDL.destroy_texture(texture) unless texture.null?
-          close_window_session(active_session) if owned_session
+          begin
+            flush_cartridge_save(controls, bus, state_id) if cartridge_save_ready
+          ensure
+            LibSDL.close_audio_device(audio_device) unless audio_device == 0_u32
+            controller.try(&.close)
+            LibSDL.destroy_texture(texture) unless texture.null?
+            close_window_session(active_session) if owned_session
+          end
         end
         opened_rom_path
       end
@@ -1025,6 +1025,12 @@ module Swanium
               running = false if event.type == EVENT_QUIT
             end
             controls.pump
+            # ROM-dependent actions are invalid in the launcher. Consume them
+            # so a menu click cannot affect the next cartridge that is opened.
+            controls.take_pause_request?
+            controls.take_reset_request?
+            controls.take_save_state_request
+            controls.take_load_state_request
             if path = controls.take_open_rom_path
               opened_rom_path = path
               running = false
@@ -1124,21 +1130,22 @@ module Swanium
       end
 
       private def self.input_state(controller : Controller?) : Tuple(UInt16, Bool)
-        state = LibSDL.get_keyboard_state(Pointer(Int32).null)
+        scancode_count = 0
+        state = LibSDL.get_keyboard_state(pointerof(scancode_count))
         keys = 0_u16
         # Match Swanium's established horizontal default bindings exactly.
         bindings = Frontend::InputBindings.default
-        keys |= Core::WonderSwanKey::X1 if keyboard_down?(state, bindings.scancode(:x1))
-        keys |= Core::WonderSwanKey::X2 if keyboard_down?(state, bindings.scancode(:x2))
-        keys |= Core::WonderSwanKey::X3 if keyboard_down?(state, bindings.scancode(:x3))
-        keys |= Core::WonderSwanKey::X4 if keyboard_down?(state, bindings.scancode(:x4))
-        keys |= Core::WonderSwanKey::Y1 if keyboard_down?(state, bindings.scancode(:y1))
-        keys |= Core::WonderSwanKey::Y2 if keyboard_down?(state, bindings.scancode(:y2))
-        keys |= Core::WonderSwanKey::Y3 if keyboard_down?(state, bindings.scancode(:y3))
-        keys |= Core::WonderSwanKey::Y4 if keyboard_down?(state, bindings.scancode(:y4))
-        keys |= Core::WonderSwanKey::A if keyboard_down?(state, bindings.scancode(:a))
-        keys |= Core::WonderSwanKey::B if keyboard_down?(state, bindings.scancode(:b))
-        keys |= Core::WonderSwanKey::Start if keyboard_down?(state, bindings.scancode(:start))
+        keys |= Core::WonderSwanKey::X1 if keyboard_down?(state, scancode_count, bindings.scancode(:x1))
+        keys |= Core::WonderSwanKey::X2 if keyboard_down?(state, scancode_count, bindings.scancode(:x2))
+        keys |= Core::WonderSwanKey::X3 if keyboard_down?(state, scancode_count, bindings.scancode(:x3))
+        keys |= Core::WonderSwanKey::X4 if keyboard_down?(state, scancode_count, bindings.scancode(:x4))
+        keys |= Core::WonderSwanKey::Y1 if keyboard_down?(state, scancode_count, bindings.scancode(:y1))
+        keys |= Core::WonderSwanKey::Y2 if keyboard_down?(state, scancode_count, bindings.scancode(:y2))
+        keys |= Core::WonderSwanKey::Y3 if keyboard_down?(state, scancode_count, bindings.scancode(:y3))
+        keys |= Core::WonderSwanKey::Y4 if keyboard_down?(state, scancode_count, bindings.scancode(:y4))
+        keys |= Core::WonderSwanKey::A if keyboard_down?(state, scancode_count, bindings.scancode(:a))
+        keys |= Core::WonderSwanKey::B if keyboard_down?(state, scancode_count, bindings.scancode(:b))
+        keys |= Core::WonderSwanKey::Start if keyboard_down?(state, scancode_count, bindings.scancode(:start))
         if controller
           keys |= Core::WonderSwanKey::A if controller.button(bindings.controller_button(:a)) != 0
           keys |= Core::WonderSwanKey::B if controller.button(bindings.controller_button(:b)) != 0
@@ -1149,10 +1156,11 @@ module Swanium
           keys = apply_stick_destination(keys, controller.axis(PAD_RIGHT_X),
             controller.axis(PAD_RIGHT_Y), bindings.controller_destination("right_stick", 2))
         end
-        {keys, keyboard_down?(state, SC_ESCAPE)}
+        {keys, keyboard_down?(state, scancode_count, SC_ESCAPE)}
       end
 
-      private def self.keyboard_down?(state : UInt8*, scancode : Int32) : Bool
+      private def self.keyboard_down?(state : UInt8*, count : Int32, scancode : Int32) : Bool
+        return false unless scancode.in?(0...count)
         return true if state[scancode] != 0
         {% if flag?(:linux) %}
           Frontend::LinuxMenu.key_down?(scancode)
@@ -1303,7 +1311,38 @@ module Swanium
         sample_rate.to_u32 * 4_u32 // 6_u32 # about 167 ms of stereo S16
       end
 
-      private def self.handle_debug_key(scancode : Int32, repeat : UInt8, debugger : Frontend::Debugger,
+      private def self.save_state_with_feedback(controls : Frontend::NativeControls, machine : Core::Machine,
+                                                bus : Core::WonderSwanBus, game_id : String, slot : Int32 = 0) : Bool
+        StateStore.default.save(machine, bus, game_id, slot)
+        controls.update_state_slots(game_id)
+        true
+      rescue ex : Core::SaveStateError | File::Error
+        controls.show_error(ex.message || "Unknown save-state error")
+        false
+      end
+
+      private def self.load_state_with_feedback(controls : Frontend::NativeControls, machine : Core::Machine,
+                                                bus : Core::WonderSwanBus, game_id : String, slot : Int32,
+                                                audio_device : UInt32) : Bool
+        StateStore.default.load(machine, bus, game_id, slot)
+        LibSDL.clear_queued_audio(audio_device)
+        true
+      rescue ex : Core::SaveStateError | File::Error
+        controls.show_error(ex.message || "Unknown save-state error")
+        false
+      end
+
+      private def self.flush_cartridge_save(controls : Frontend::NativeControls, bus : Core::WonderSwanBus,
+                                            game_id : String) : Bool
+        StateStore.default.save_cartridge_save(bus, game_id)
+        true
+      rescue ex : File::Error
+        controls.show_error(ex.message || "Unable to save cartridge data")
+        false
+      end
+
+      private def self.handle_debug_key(scancode : Int32, repeat : UInt8, controls : Frontend::NativeControls,
+                                        debugger : Frontend::Debugger,
                                         machine : Core::Machine, bus : Core::WonderSwanBus, audio_device : UInt32,
                                         game_id : String = "demo") : Nil
         return unless repeat == 0_u8
@@ -1322,10 +1361,9 @@ module Swanium
         when SC_PAGEDOWN
           debugger.move_memory(8)
         when SC_F5
-          StateStore.default.save(machine, bus, game_id)
+          save_state_with_feedback(controls, machine, bus, game_id)
         when SC_F9
-          StateStore.default.load(machine, bus, game_id)
-          LibSDL.clear_queued_audio(audio_device)
+          load_state_with_feedback(controls, machine, bus, game_id, 0, audio_device)
         end
       end
     end

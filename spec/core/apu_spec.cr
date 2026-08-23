@@ -176,6 +176,25 @@ describe Swanium::Core::Apu do
     machine.cycles.should eq(128_u64)
   end
 
+  it "preserves voice-write timing within REP OUTSB" do
+    machine = Swanium::Core::Machine.new
+    bus = Swanium::Core::WonderSwanBus.new(model: Swanium::Core::WonderSwanModel::Crystal)
+    bus.write_u8(0_u32, 0xF3_u8)
+    bus.write_u8(1_u32, 0x6E_u8) # REP OUTSB
+    64.times { |index| bus.write_u8(0x0100_u32 + index.to_u32, (0x80 + index).to_u8) }
+    bus.write_io(0x90_u8, 0x20_u8)
+    bus.write_io(0x91_u8, 0x80_u8)
+    bus.write_io(0x94_u8, 0x05_u8)
+    machine.cpu.reset(0_u16, 0_u16)
+    machine.cpu.registers.dx = 0x0089_u16
+    machine.cpu.registers.si = 0x0100_u16
+    machine.cpu.registers.cx = 64_u16
+
+    64.times { machine.step(bus) }
+
+    machine.apu.samples_snapshot.should eq([1088_i16, 1088_i16, 2240_i16, 2240_i16, 3392_i16, 3392_i16])
+  end
+
   it "gates HyperVoice stereo PCM to Color hardware" do
     mono = Swanium::Core::Apu.new
     color = Swanium::Core::Apu.new
@@ -191,5 +210,18 @@ describe Swanium::Core::Apu do
 
     mono.samples_snapshot.should eq([0_i16, 0_i16])
     color.samples_snapshot.should eq([8192_i16, 0_i16])
+  end
+
+  it "rejects an out-of-range serialized sample accumulator" do
+    apu = Swanium::Core::Apu.new
+    io = IO::Memory.new
+    apu.save_state(io)
+    bytes = io.to_slice.dup
+    accumulator_offset = 4 * 4 + 5 + 6
+    bytes[accumulator_offset] = 129_u8
+
+    expect_raises(ArgumentError, "invalid APU sample accumulator") do
+      apu.load_state(IO::Memory.new(bytes))
+    end
   end
 end

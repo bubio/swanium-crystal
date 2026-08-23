@@ -146,4 +146,38 @@ describe Swanium::Core::CartridgeImage do
     bus.save_ram_snapshot[0].should eq(0xEF_u8)
     bus.save_ram_snapshot[1].should eq(0xBE_u8)
   end
+
+  it "restores cartridge EEPROM command state from a save state" do
+    rom = Bytes.new(0x10000, 0_u8)
+    footer = rom.size - 16
+    rom[footer] = 0xEA_u8
+    rom[footer + 11] = 0x10_u8
+    bus = Swanium::Core::WonderSwanBus.from_cartridge(Swanium::Core::CartridgeImage.from_bytes(rom))
+    machine = Swanium::Core::Machine.new
+
+    ewen = (1_u16 << 8) | (3_u16 << 4)
+    bus.write_io(0xC6_u8, (ewen & 0xFF_u16).to_u8)
+    bus.write_io(0xC7_u8, (ewen >> 8).to_u8)
+    bus.write_io(0xC8_u8, 0x40_u8)
+    saved = Swanium::Core::SaveState.dump(machine, bus)
+
+    ewds = 1_u16 << 8
+    bus.write_io(0xC6_u8, (ewds & 0xFF_u16).to_u8)
+    bus.write_io(0xC7_u8, (ewds >> 8).to_u8)
+    bus.write_io(0xC8_u8, 0x40_u8)
+    Swanium::Core::SaveState.load(saved, machine, bus)
+
+    bus.write_io(0xC4_u8, 0x34_u8)
+    bus.write_io(0xC5_u8, 0x12_u8)
+    write = (1_u16 << 8) | (1_u16 << 6)
+    bus.write_io(0xC6_u8, (write & 0xFF_u16).to_u8)
+    bus.write_io(0xC7_u8, (write >> 8).to_u8)
+    bus.write_io(0xC8_u8, 0x20_u8)
+    read = (1_u16 << 8) | (2_u16 << 6)
+    bus.write_io(0xC6_u8, (read & 0xFF_u16).to_u8)
+    bus.write_io(0xC7_u8, (read >> 8).to_u8)
+    bus.write_io(0xC8_u8, 0x10_u8)
+
+    (bus.read_io(0xC4_u8).to_u16 | (bus.read_io(0xC5_u8).to_u16 << 8)).should eq(0x1234_u16)
+  end
 end

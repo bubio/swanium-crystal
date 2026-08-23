@@ -2,6 +2,7 @@
 # Assemble an unsigned macOS app bundle from the Crystal executable, the
 # AppKit menu object, and the SDL libraries selected by the environment.
 set -eu
+export MACOSX_DEPLOYMENT_TARGET=${MACOSX_DEPLOYMENT_TARGET:-13.5}
 
 if ! command -v mise >/dev/null 2>&1; then
   echo "error: mise is required; run 'mise install' first" >&2
@@ -29,8 +30,9 @@ case "$mode" in
 esac
 
 rm -rf "$app"
-mkdir -p "$app/Contents/MacOS" "$(dirname "$menu_object")"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$(dirname "$menu_object")"
 cp "$root/tools/macos/Info.plist" "$app/Contents/Info.plist"
+install -m 644 "$root/LICENSE" "$app/Contents/Resources/LICENSE"
 sh "$root/tools/build_macos_icon.sh" "$root/assets/macos/AppIcon.png" "$app/Contents/Resources/AppIcon.icns"
 sh "$root/tools/build_macos_menu.sh" "$menu_object"
 

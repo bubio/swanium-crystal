@@ -31,6 +31,14 @@ private def cpu_with(code : Bytes) : Tuple(Swanium::Core::Cpu, Swanium::Core::Fl
   {cpu, memory}
 end
 
+private def complete_rep(cpu : Swanium::Core::Cpu, bus : Swanium::Core::MemoryBus) : Nil
+  start_ip = cpu.registers.ip
+  loop do
+    cpu.step(bus)
+    break unless cpu.registers.ip == start_ip
+  end
+end
+
 describe Swanium::Core::Cpu do
   it "decodes little-endian instruction data across the IP wrap boundary" do
     memory = Swanium::Core::FlatMemory.new
@@ -252,7 +260,7 @@ describe Swanium::Core::Cpu do
     cpu.registers.di = 0x0020_u16
     cpu.registers.cx = 2_u16
 
-    cpu.step(memory)
+    complete_rep(cpu, memory)
     memory.read_u8(0x0020_u32).should eq(1_u8)
     memory.read_u8(0x0021_u32).should eq(2_u8)
     cpu.registers.cx.should eq(0_u16)
@@ -270,7 +278,7 @@ describe Swanium::Core::Cpu do
     cpu.registers.cx = 2_u16
     cpu.flags.direction = true
 
-    cpu.step(memory)
+    complete_rep(cpu, memory)
     memory.read_u8(0x0021_u32).should eq(0x5A_u8)
     memory.read_u8(0x0020_u32).should eq(0x5A_u8)
     cpu.registers.di.should eq(0x001F_u16)
@@ -279,7 +287,7 @@ describe Swanium::Core::Cpu do
     cpu.flags.direction = false
     cpu.registers.si = 0x0010_u16
     cpu.registers.cx = 2_u16
-    cpu.step(memory)
+    complete_rep(cpu, memory)
     cpu.registers.reg8(0_u8).should eq(0x34_u8)
     cpu.registers.si.should eq(0x0012_u16)
     cpu.registers.cx.should eq(0_u16)
@@ -526,7 +534,7 @@ describe Swanium::Core::Cpu do
     cpu.registers.cx = 5_u16
     cpu.registers.ax = 0x00FF_u16
     memory.load(0x0500_u32, Bytes[1, 2, 3, 0xFF, 5])
-    cpu.step(memory)
+    complete_rep(cpu, memory)
     cpu.flags.zero.should be_true
     cpu.registers.cx.should eq(1_u16)
     cpu.registers.di.should eq(0x0504_u16)

@@ -120,16 +120,17 @@ module Swanium
         @sweep.save_state(io)
         io.write_bytes(@sample_accumulator, IO::ByteFormat::LittleEndian)
         @voice.save_state(io)
-        @pcm.save_state(io)
       end
 
       def load_state(io : IO) : Nil
         @waves.load_state(io)
         @noise.load_state(io)
         @sweep.load_state(io)
-        @sample_accumulator = io.read_bytes(UInt32, IO::ByteFormat::LittleEndian)
+        sample_accumulator = io.read_bytes(UInt32, IO::ByteFormat::LittleEndian)
+        raise ArgumentError.new("invalid APU sample accumulator") if sample_accumulator >= CYCLES_PER_SAMPLE
+        @sample_accumulator = sample_accumulator
         @voice.load_state(io)
-        @pcm.load_state(io)
+        @pcm.reset
       end
 
       # With every sound source disabled, the per-cycle oscillator work has no

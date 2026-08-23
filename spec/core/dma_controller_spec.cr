@@ -20,4 +20,13 @@ describe Swanium::Core::WonderSwanDmaController do
     memory.read_u8(0x11_u32).should eq(0x5A_u8)
     dma.consume_wait_cycles.should eq(7_u32)
   end
+
+  it "does not report completion for a zero-length GDMA" do
+    memory = Swanium::Core::FlatMemory.new
+    ports = Bytes.new(0x100, 0_u8)
+    dma = Swanium::Core::WonderSwanDmaController.new(ports, Swanium::Core::WonderSwanModel::Crystal)
+
+    dma.write_io(0x48_u8, 0x80_u8, memory).should be_false
+    dma.consume_wait_cycles.should eq(0_u32)
+  end
 end

@@ -129,12 +129,15 @@ describe Swanium::Platform::StateStore do
       second = Swanium::Core::WonderSwanBus.new(save_ram_size: 8)
       first.write_u8(0x10000_u32, 0x11_u8)
       second.write_u8(0x10000_u32, 0x22_u8)
+      first.cartridge_save_dirty?.should be_true
       store.save_cartridge_save(first, "first-rom")
+      first.cartridge_save_dirty?.should be_false
       store.save_cartridge_save(second, "second-rom")
 
       restored = Swanium::Core::WonderSwanBus.new(save_ram_size: 8)
       store.load_cartridge_save(restored, "first-rom", "game.ws")
       restored.read_u8(0x10000_u32).should eq(0x11_u8)
+      restored.cartridge_save_dirty?.should be_false
 
       File.write(store.cartridge_save_path("legacy.ws"), Bytes[0x5A_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8])
       store.load_cartridge_save(restored, "migrated-rom", "legacy.ws")

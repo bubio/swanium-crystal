@@ -56,10 +56,8 @@ module Swanium
       def step(bus : WonderSwanBus) : UInt32
         cycles = @cpu.step(bus)
         bus.consume_voice_writes { |sample| @apu.write_voice(sample) }
-        # STI and SS loads inhibit exactly one *following instruction
-        # boundary*, whether or not an IRQ happens to be pending there.  Do
-        # not defer this decrement until an IRQ appears: that would consume
-        # the delay after a long REP and lose its restart IP.
+        # STI and SS loads inhibit exactly one following instruction boundary,
+        # whether or not an IRQ happens to be pending there.
         maskable_allowed = @cpu.maskable_interrupt_allowed?
         trap_allowed = @cpu.trap_interrupt_allowed?
         if @cpu.flags.trap && trap_allowed
@@ -79,9 +77,8 @@ module Swanium
         bus.tick_sound(cycles, @apu)
         bus.tick_rtc(cycles)
         advance_wonder_swan_display(bus, cycles)
-        # A long REP can cross a scanline boundary and cause an IRQ only after
-        # its instruction cycles have advanced display state.  Acknowledge it
-        # here with the V30 restart IP, so IRET re-executes the REP prefix.
+        # An instruction can cross a scanline boundary and raise an IRQ while
+        # advancing display state. Acknowledge it at that new boundary.
         if vector = bus.pending_interrupt_vector?
           if @cpu.flags.interrupt && maskable_allowed
             interrupt_cycles = service_wonder_swan_interrupt(bus, vector)
@@ -130,11 +127,7 @@ module Swanium
       end
 
       private def service_wonder_swan_interrupt(bus : WonderSwanBus, vector : UInt8) : UInt32
-        if saved_ip = @cpu.take_interrupt_return_override_ip
-          @cpu.service_interrupt_at_ip(bus, vector, saved_ip)
-        else
-          @cpu.service_interrupt(bus, vector)
-        end
+        @cpu.service_interrupt(bus, vector)
       end
 
       def framebuffer_rgba : Bytes

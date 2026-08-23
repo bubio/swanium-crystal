@@ -83,6 +83,7 @@ jobs:
           executable="$app/Contents/MacOS/swanium-crystal"
           test -f "$app/Contents/Info.plist"
           test -f "$app/Contents/Resources/AppIcon.icns"
+          test -f "$app/Contents/Resources/LICENSE"
           test -f "$app/Contents/Frameworks/libSDL2-2.0.0.dylib"
           test -f "$app/Contents/Frameworks/libSDL3.dylib"
           version="$(sed -n 's/^version: *//p' shard.yml | head -n 1)"
@@ -102,7 +103,7 @@ jobs:
               in_build_version && /minos 13\.5/ { found_target = 1 }
               END { exit !found_target }
             '
-          done < <(find "$RUNNER_TEMP/swanium-sdl/lib" -name '*.dylib' -print0)
+          done < <(find "$app/Contents/Frameworks" -name '*.dylib' -print0)
           "$executable" --version
       - name: Prepare release archive
         if: github.event_name == 'release'

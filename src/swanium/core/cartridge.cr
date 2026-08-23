@@ -1,4 +1,4 @@
-require "digest/sha256"
+require "./sha256"
 
 module Swanium
   module Core
@@ -105,7 +105,7 @@ module Swanium
       # Stable contents identifier used to isolate save states by ROM, rather
       # than by a mutable or ambiguous filename.
       def identity : String
-        Digest::SHA256.hexdigest(@rom)
+        Sha256.hexdigest(@rom)
       end
 
       def model : WonderSwanModel
@@ -133,6 +133,23 @@ module Swanium
         @input = 0_u16
         @output = 0xFFFF_u16
         @write_enabled = false
+      end
+
+      def save_state(io : IO) : Nil
+        io.write_bytes(@input, IO::ByteFormat::LittleEndian)
+        io.write_bytes(@output, IO::ByteFormat::LittleEndian)
+        io.write_byte(@write_enabled ? 1_u8 : 0_u8)
+      end
+
+      def load_state(io : IO) : Nil
+        input = io.read_bytes(UInt16, IO::ByteFormat::LittleEndian)
+        output = io.read_bytes(UInt16, IO::ByteFormat::LittleEndian)
+        write_enabled = io.read_byte || raise IO::EOFError.new
+        raise ArgumentError.new("invalid cartridge EEPROM state") if write_enabled > 1_u8
+
+        @input = input
+        @output = output
+        @write_enabled = write_enabled == 1_u8
       end
 
       def write_data(value : UInt16) : Nil

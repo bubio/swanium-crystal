@@ -51,8 +51,6 @@ module Swanium
     # the 8086-compatible data, stack, ALU, and branch paths used by the first
     # headless programs; unsupported instructions stop deterministically.
     class Cpu
-      LONG_REP_INTERRUPT_RETURN_CYCLE_THRESHOLD = 256_u32
-
       # Register and flag objects remain observable for instruction tracing
       # and debugger views, but replacing either object would bypass `restore`
       # and make CPU snapshots non-atomic.
@@ -73,7 +71,6 @@ module Swanium
         @interrupt_inhibit = 0_u8
         @trap_inhibit = 0_u8
         @instruction_start_ip = 0_u16
-        @interrupt_return_override_ip = nil
       end
 
       def reset(code_segment : UInt16, instruction_pointer : UInt16) : Nil
@@ -90,7 +87,6 @@ module Swanium
         @interrupt_inhibit = 0_u8
         @trap_inhibit = 0_u8
         @instruction_start_ip = instruction_pointer
-        @interrupt_return_override_ip = nil
       end
 
       # Consumes the one-instruction maskable-interrupt delay following STI
@@ -121,7 +117,6 @@ module Swanium
         code_segment = @registers.cs
         instruction_pointer = @registers.ip
         @instruction_start_ip = instruction_pointer
-        @interrupt_return_override_ip = nil
         opcode = fetch_u8(bus)
         cycles = execute(opcode, bus) + bus.consume_wait_cycles
         @last_trace = InstructionTrace.new(code_segment, instruction_pointer, opcode, cycles)
@@ -145,7 +140,6 @@ module Swanium
         @interrupt_inhibit = snapshot.interrupt_inhibit
         @trap_inhibit = snapshot.trap_inhibit
         @instruction_start_ip = @registers.ip
-        @interrupt_return_override_ip = nil
       end
 
       # Accept an interrupt through the standard V30 real-mode vector table.
@@ -155,9 +149,6 @@ module Swanium
         service_interrupt_at_ip(bus, vector, @registers.ip)
       end
 
-      # Long REP strings are interruptible on the V30.  The scanline-framed
-      # driver executes the string atomically, so it supplies this saved IP to
-      # make IRET restart the prefix/opcode with its remaining CX/SI/DI state.
       def service_interrupt_at_ip(bus : MemoryBus, vector : UInt8, saved_ip : UInt16) : UInt32
         push16(bus, @flags.to_u16)
         push16(bus, @registers.cs)
@@ -169,12 +160,6 @@ module Swanium
         @registers.cs = bus.read_u16(vector_address + 2_u32)
         @halted = false
         10_u32
-      end
-
-      def take_interrupt_return_override_ip : UInt16?
-        saved_ip = @interrupt_return_override_ip
-        @interrupt_return_override_ip = nil
-        saved_ip
       end
 
       private def execute(opcode : UInt8, bus : MemoryBus) : UInt32
@@ -473,7 +458,8 @@ module Swanium
           3_u32
         when 0xD7_u8
           offset = @registers.bx &+ @registers.reg8(0_u8).to_u16
-          @registers.set_reg8(0_u8, bus.read_u8(Core.linear_address(@registers.ds, offset)))
+          segment = @segment_override || @registers.ds
+          @registers.set_reg8(0_u8, bus.read_u8(Core.linear_address(segment, offset)))
           5_u32
         when 0xD8_u8..0xDF_u8
           consume_esc(bus)
@@ -856,13 +842,13 @@ module Swanium
           if divisor == 0
             service_interrupt(bus, 0_u8)
           else
-            quotient = dividend // divisor
+            quotient = dividend.tdiv(divisor)
             if quotient < -128 || quotient > 127
               service_interrupt(bus, 0_u8)
               return cycles(mod_rm.operand, 17_u32, 25_u32)
             end
             @registers.set_reg8(0_u8, (quotient & 0xFF).to_u8)
-            @registers.set_reg8(4_u8, ((dividend % divisor) & 0xFF).to_u8)
+            @registers.set_reg8(4_u8, (dividend.remainder(divisor) & 0xFF).to_u8)
           end
           cycles(mod_rm.operand, 17_u32, 25_u32)
         end
@@ -915,13 +901,13 @@ module Swanium
           if divisor == 0
             service_interrupt(bus, 0_u8)
           else
-            quotient = dividend // divisor
+            quotient = dividend.tdiv(divisor)
             if quotient < -32_768 || quotient > 32_767
               service_interrupt(bus, 0_u8)
               return cycles(mod_rm.operand, 17_u32, 25_u32)
             end
             @registers.ax = (quotient & 0xFFFF).to_u16
-            @registers.dx = ((dividend % divisor) & 0xFFFF).to_u16
+            @registers.dx = (dividend.remainder(divisor) & 0xFFFF).to_u16
           end
           cycles(mod_rm.operand, 17_u32, 25_u32)
         end
@@ -982,6 +968,28 @@ module Swanium
         when 1_u8
           write_operand8(bus, mod_rm.operand, decrement8(read_operand8(bus, mod_rm.operand)))
           cycles(mod_rm.operand, 1_u32, 3_u32)
+        when 2_u8
+          target = read_operand16(bus, mod_rm.operand)
+          push16(bus, @registers.ip)
+          @registers.ip = target
+          cycles(mod_rm.operand, 5_u32, 6_u32)
+        when 3_u8
+          address = mod_rm.operand.memory? || v30_extended_register_address(mod_rm.operand.register?.not_nil!)
+          new_ip = bus.read_u16(address)
+          new_cs = bus.read_u16(address &+ 2_u32)
+          push16(bus, @registers.cs)
+          push16(bus, @registers.ip)
+          @registers.ip = new_ip
+          @registers.cs = new_cs
+          12_u32
+        when 4_u8
+          @registers.ip = read_operand16(bus, mod_rm.operand)
+          cycles(mod_rm.operand, 4_u32, 5_u32)
+        when 5_u8
+          address = mod_rm.operand.memory? || v30_extended_register_address(mod_rm.operand.register?.not_nil!)
+          @registers.ip = bus.read_u16(address)
+          @registers.cs = bus.read_u16(address &+ 2_u32)
+          9_u32
         when 6_u8
           push16(bus, read_operand16(bus, mod_rm.operand))
           cycles(mod_rm.operand, 1_u32, 2_u32)
@@ -1092,10 +1100,11 @@ module Swanium
         set_zsp8(result) if operation.shl? || operation.shr? || operation.sar?
         if count == 1_u8
           @flags.overflow = case operation
-                            when .shl? then (result.bit(7) == 1) != @flags.carry
-                            when .shr? then original_msb
-                            when .sar? then false
-                            else            @flags.overflow
+                            when .shl?        then (result.bit(7) == 1) != @flags.carry
+                            when .shr?        then original_msb
+                            when .sar?        then false
+                            when .rol?, .rcl? then (result.bit(7) == 1) != @flags.carry
+                            else                   result.bit(7) != result.bit(6)
                             end
         end
         result
@@ -1110,10 +1119,11 @@ module Swanium
         set_zsp16(result) if operation.shl? || operation.shr? || operation.sar?
         if count == 1_u8
           @flags.overflow = case operation
-                            when .shl? then (result.bit(15) == 1) != @flags.carry
-                            when .shr? then original_msb
-                            when .sar? then false
-                            else            @flags.overflow
+                            when .shl?        then (result.bit(15) == 1) != @flags.carry
+                            when .shr?        then original_msb
+                            when .sar?        then false
+                            when .rol?, .rcl? then (result.bit(15) == 1) != @flags.carry
+                            else                   result.bit(15) != result.bit(14)
                             end
         end
         result
@@ -1178,12 +1188,7 @@ module Swanium
                     # The V30 extends the ModRM register form for LES/LDS
                     # into an effective-address selector instead of faulting.
                     # WSCpuTest exercises this NEC-specific table directly.
-                    rm = mod_rm.operand.register?.not_nil!
-                    segment = case rm & 0x07_u8
-                              when 2_u8, 3_u8, 6_u8 then @registers.ss
-                              else                       @registers.ds
-                              end
-                    Core.linear_address(segment, V30AddressDecoder.extended_register_offset(@registers, rm))
+                    v30_extended_register_address(mod_rm.operand.register?.not_nil!)
                   end
         @registers.set_reg16(mod_rm.reg, bus.read_u16(address))
         segment = bus.read_u16(address &+ 2_u32)
@@ -1400,24 +1405,22 @@ module Swanium
       end
 
       private def execute_string(bus : MemoryBus, opcode : UInt8) : UInt32
-        iterations = @repeat_prefix ? @registers.cx : 1_u16
-        return 0_u32 if iterations == 0_u16
+        return 0_u32 if @repeat_prefix && @registers.cx == 0_u16
 
         source_segment = @segment_override || @registers.ds
-        total_cycles = 0_u32
-        iterations.times do
-          string_step(bus, opcode, source_segment)
-          total_cycles += string_cycles(opcode)
-          if @repeat_prefix
-            @registers.cx &-= 1_u16
-            if string_comparison?(opcode)
-              break if @repeat_prefix == 0xF3_u8 && !@flags.zero
-              break if @repeat_prefix == 0xF2_u8 && @flags.zero
-            end
+        string_step(bus, opcode, source_segment)
+        if repeat = @repeat_prefix
+          @registers.cx &-= 1_u16
+          keep_repeating = @registers.cx != 0_u16
+          if string_comparison?(opcode)
+            keep_repeating &&= repeat == 0xF3_u8 ? @flags.zero : !@flags.zero
           end
+          # Re-fetch the complete prefix sequence on the next scheduler step.
+          # This exposes each iteration's cycles and hardware side effects, and
+          # naturally gives interrupts the correct restart IP and remaining CX.
+          @registers.ip = @instruction_start_ip if keep_repeating
         end
-        mark_long_rep_interrupt_return(total_cycles)
-        total_cycles
+        string_cycles(opcode)
       end
 
       private def string_step(bus : MemoryBus, opcode : UInt8, source_segment : UInt16) : Nil
@@ -1492,10 +1495,12 @@ module Swanium
         opcode == 0xA6_u8 || opcode == 0xA7_u8 || opcode == 0xAE_u8 || opcode == 0xAF_u8
       end
 
-      private def mark_long_rep_interrupt_return(total_cycles : UInt32) : Nil
-        if @repeat_prefix && total_cycles >= LONG_REP_INTERRUPT_RETURN_CYCLE_THRESHOLD
-          @interrupt_return_override_ip = @instruction_start_ip
-        end
+      private def v30_extended_register_address(rm : UInt8) : UInt32
+        segment = case rm & 0x07_u8
+                  when 2_u8, 3_u8, 6_u8 then @registers.ss
+                  else                       @registers.ds
+                  end
+        Core.linear_address(segment, V30AddressDecoder.extended_register_offset(@registers, rm))
       end
     end
   end

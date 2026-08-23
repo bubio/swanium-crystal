@@ -9,7 +9,7 @@ module Swanium
     # deliberately left to the frontend; the core only accepts and returns bytes.
     module SaveState
       MAGIC   = "SWCST001".to_slice
-      VERSION = 8_u32
+      VERSION = 9_u32
 
       def self.dump(machine : Machine, bus : WonderSwanBus) : Bytes
         io = IO::Memory.new
@@ -31,6 +31,7 @@ module Swanium
         write_bytes(io, bus.work_ram_snapshot)
         write_bytes(io, bus.save_ram_snapshot)
         write_bytes(io, bus.ports_snapshot)
+        bus.save_eeprom_state(io)
         bus.save_rtc_state(io)
         bus.save_dma_state(io)
         machine.ppu.save_state(io)
@@ -47,6 +48,9 @@ module Swanium
       rescue ex : IO::EOFError
         load_unchecked(previous_state.not_nil!, machine, bus)
         raise SaveStateError.new("truncated save state", cause: ex)
+      rescue ex : ArgumentError | OverflowError | IndexError
+        load_unchecked(previous_state.not_nil!, machine, bus)
+        raise SaveStateError.new("invalid save-state payload", cause: ex)
       rescue ex : Exception
         load_unchecked(previous_state.not_nil!, machine, bus)
         raise ex
@@ -84,6 +88,7 @@ module Swanium
         machine.restore_timing(cycles, scanline, scanline_cycles)
         bus.restore_state(work_ram, save_ram, ports, keys, linear_offset, ram_bank, ram_bank_hi,
           rom_bank0, rom_bank0_hi, rom_bank1, rom_bank1_hi)
+        bus.load_eeprom_state(io)
         bus.load_rtc_state(io)
         bus.load_dma_state(io)
         machine.ppu.load_state(io)

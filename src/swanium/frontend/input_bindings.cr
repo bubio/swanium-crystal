@@ -4,8 +4,9 @@ module Swanium
   module Frontend
     # Keyboard bindings are SDL scancodes, so they remain layout-independent.
     class InputBindings
-      ACTIONS  = [:x1, :x2, :x3, :x4, :y1, :y2, :y3, :y4, :a, :b, :start]
-      DEFAULTS = {
+      ACTIONS           = [:x1, :x2, :x3, :x4, :y1, :y2, :y3, :y4, :a, :b, :start]
+      SDL_NUM_SCANCODES = 512
+      DEFAULTS          = {
         x1: 82, x2: 79, x3: 81, x4: 80,
         y1: 26, y2: 7, y3: 22, y4: 4,
         a: 27, b: 29, start: 40,
@@ -32,6 +33,7 @@ module Swanium
       def initialize(@store : Platform::StateStore = Platform::StateStore.default)
         @scancodes = Hash(Symbol, Int32).new
         ACTIONS.each { |action| @scancodes[action] = DEFAULTS[action] }
+        @settings = @store.settings
         load
       end
 
@@ -41,6 +43,7 @@ module Swanium
 
       def set(action : Symbol, scancode : Int32) : Nil
         raise ArgumentError.new("unknown input action: #{action}") unless ACTIONS.includes?(action)
+        raise ArgumentError.new("scancode must be between 0 and #{SDL_NUM_SCANCODES - 1}") unless valid_scancode?(scancode)
         @scancodes[action] = scancode
         save
       end
@@ -72,43 +75,39 @@ module Swanium
 
       def controller_button(action : Symbol) : Int32
         defaults = {a: 0, b: 1, start: 6}
-        @store.settings["controller.#{action}"]?.try(&.to_i?).try(&.clamp(0, 20)) || defaults[action]
+        @settings["controller.#{action}"]?.try(&.to_i?).try(&.clamp(0, 20)) || defaults[action]
       end
 
       def set_controller_button(action : Symbol, button : Int32) : Nil
         raise ArgumentError.new("unknown controller action: #{action}") unless [:a, :b, :start].includes?(action)
-        settings = @store.settings
-        settings["controller.#{action}"] = button.to_s
-        @store.save_settings(settings)
+        @settings["controller.#{action}"] = button.clamp(0, 20).to_s
+        @store.save_settings(@settings)
       end
 
       def reset_controller : Nil
-        settings = @store.settings
         ["controller.a", "controller.b", "controller.start", "controller.dpad", "controller.left_stick", "controller.right_stick"].each do |key|
-          settings.delete(key)
+          @settings.delete(key)
         end
-        @store.save_settings(settings)
+        @store.save_settings(@settings)
       end
 
       def controller_enabled?(name : String, default : Bool = true) : Bool
-        @store.settings["controller.#{name}"]?.try { |value| value == "true" } || default
+        @settings["controller.#{name}"]?.try { |value| value == "true" } || default
       end
 
       # 0 = disabled, 1 = X pad, 2 = Y pad.
       def controller_destination(name : String, default : Int32) : Int32
-        @store.settings["controller.#{name}"]?.try(&.to_i?).try(&.clamp(0, 2)) || default
+        @settings["controller.#{name}"]?.try(&.to_i?).try(&.clamp(0, 2)) || default
       end
 
       def set_controller_destination(name : String, destination : Int32) : Nil
-        settings = @store.settings
-        settings["controller.#{name}"] = destination.clamp(0, 2).to_s
-        @store.save_settings(settings)
+        @settings["controller.#{name}"] = destination.clamp(0, 2).to_s
+        @store.save_settings(@settings)
       end
 
       def set_controller_enabled(name : String, enabled : Bool) : Nil
-        settings = @store.settings
-        settings["controller.#{name}"] = enabled.to_s
-        @store.save_settings(settings)
+        @settings["controller.#{name}"] = enabled.to_s
+        @store.save_settings(@settings)
       end
 
       def self.controller_button_names : Array(String)
@@ -138,25 +137,29 @@ module Swanium
       # The caller owns writing that snapshot, which makes dialog cancellation
       # one transaction rather than one disk write per action.
       def restore(snapshot : Hash(String, String)) : Nil
+        @settings = snapshot.dup
         ACTIONS.each do |action|
           value = snapshot["binding.#{action}"]?.try(&.to_i?)
-          @scancodes[action] = value && value >= 0 ? value : DEFAULTS[action]
+          @scancodes[action] = value && valid_scancode?(value) ? value : DEFAULTS[action]
         end
       end
 
       private def load : Nil
-        @store.settings.each do |key, value|
+        @settings.each do |key, value|
           next unless key.starts_with?("binding.")
           action = ACTIONS.find { |candidate| candidate.to_s == key[8..] }
           scancode = value.to_i?
-          @scancodes[action] = scancode if action && scancode && scancode >= 0
+          @scancodes[action] = scancode if action && scancode && valid_scancode?(scancode)
         end
       end
 
       private def save : Nil
-        settings = @store.settings
-        ACTIONS.each { |action| settings["binding.#{action}"] = @scancodes[action].to_s }
-        @store.save_settings(settings)
+        ACTIONS.each { |action| @settings["binding.#{action}"] = @scancodes[action].to_s }
+        @store.save_settings(@settings)
+      end
+
+      private def valid_scancode?(scancode : Int32) : Bool
+        scancode.in?(0...SDL_NUM_SCANCODES)
       end
     end
   end

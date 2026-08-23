@@ -10,6 +10,14 @@ private def string_cpu(code : Bytes) : Tuple(Swanium::Core::Cpu, Swanium::Core::
   {cpu, memory}
 end
 
+private def complete_string_rep(cpu : Swanium::Core::Cpu, bus : Swanium::Core::MemoryBus) : Nil
+  start_ip = cpu.registers.ip
+  loop do
+    cpu.step(bus)
+    break unless cpu.registers.ip == start_ip
+  end
+end
+
 # One-to-one counterparts of the string and BCD portions of
 # crates/core/src/cpu/tests/segment_string.rs.
 describe "Rust V30 string parity" do
@@ -79,7 +87,7 @@ describe "Rust V30 string parity" do
     cpu.registers.di = 0x0500_u16
     cpu.registers.cx = 4_u16
     cpu.registers.ax = 0x00FF_u16
-    cpu.step(memory)
+    complete_string_rep(cpu, memory)
     cpu.registers.cx.should eq(0_u16)
     cpu.registers.di.should eq(0x0504_u16)
     4.times { |index| memory.read_u8(0x0500_u32 + index.to_u32).should eq(0xFF_u8) }
@@ -93,7 +101,7 @@ describe "Rust V30 string parity" do
     memory.write_u8(0x0100_u32, 1_u8)
     memory.write_u8(0x0101_u32, 2_u8)
     memory.write_u8(0x0102_u32, 3_u8)
-    cpu.step(memory)
+    complete_string_rep(cpu, memory)
     cpu.registers.cx.should eq(0_u16)
     memory.read_u8(0x0200_u32).should eq(1_u8)
     memory.read_u8(0x0201_u32).should eq(2_u8)
@@ -106,7 +114,7 @@ describe "Rust V30 string parity" do
     cpu.registers.cx = 5_u16
     cpu.registers.ax = 0x00FF_u16
     Bytes[1, 2, 3, 0xFF, 5].each_with_index { |byte, index| memory.write_u8(0x0300_u32 + index.to_u32, byte) }
-    cpu.step(memory)
+    complete_string_rep(cpu, memory)
     cpu.flags.zero.should be_true
     cpu.registers.cx.should eq(1_u16)
     cpu.registers.di.should eq(0x0304_u16)

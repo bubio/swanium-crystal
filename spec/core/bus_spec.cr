@@ -161,6 +161,18 @@ describe Swanium::Core::WonderSwanBus do
     color.read_io(0xB0_u8).should eq(0x40_u8)
   end
 
+  it "immediately reasserts the Mono UART TX-ready level after acknowledgement" do
+    bus = Swanium::Core::WonderSwanBus.new
+    bus.write_io(0xB0_u8, 0x40_u8)
+    bus.write_io(0xB2_u8, 0x01_u8)
+    bus.write_io(0xB3_u8, 0x80_u8)
+    bus.pending_interrupt_vector?.should eq(0x40_u8)
+
+    bus.write_io(0xB6_u8, 0x01_u8)
+
+    bus.pending_interrupt_vector?.should eq(0x40_u8)
+  end
+
   it "reports the Color hardware flag and runs synchronous GDMA into work RAM" do
     rom = Bytes.new(0x10000, 0_u8)
     rom[0] = 0xAB_u8
@@ -282,6 +294,7 @@ describe Swanium::Core::WonderSwanBus do
 
     bus.read_io(0x48_u8).should eq(0x40_u8)
     bus.read_io(0x48_u8).should eq(0_u8)
+    bus.read_io(0xB4_u8).should eq(0_u8)
     bus.write_io(0x42_u8, 0xFF_u8)
     bus.read_io(0x42_u8).should eq(0x0F_u8)
   end

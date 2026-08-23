@@ -34,4 +34,21 @@ describe Swanium::Frontend::InputBindings do
       FileUtils.rm_rf(root)
     end
   end
+
+  it "rejects and ignores scancodes outside SDL's keyboard-state array" do
+    root = Path[Dir.tempdir] / "swanium-input-range-spec"
+    begin
+      store = Swanium::Platform::StateStore.new(root)
+      store.save_settings({"binding.a" => "512"})
+      bindings = Swanium::Frontend::InputBindings.new(store)
+
+      bindings.scancode(:a).should eq(Swanium::Frontend::InputBindings::DEFAULTS[:a])
+      expect_raises(ArgumentError, /scancode/) { bindings.set(:a, -1) }
+      expect_raises(ArgumentError, /scancode/) { bindings.set(:a, 512) }
+      bindings.restore({"binding.a" => "9999"})
+      bindings.scancode(:a).should eq(Swanium::Frontend::InputBindings::DEFAULTS[:a])
+    ensure
+      FileUtils.rm_rf(root)
+    end
+  end
 end

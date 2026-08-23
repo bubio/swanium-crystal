@@ -49,6 +49,7 @@ module Swanium
         @interrupts = WonderSwanInterruptController.new(@ports, @model)
         @voice_writes = [] of UInt8
         @dma = WonderSwanDmaController.new(@ports, @model)
+        @cartridge_save_dirty = false
         @ports[0x9E] = 0x03_u8
       end
 
@@ -65,6 +66,15 @@ module Swanium
       def replace_save_ram(data : Bytes) : Nil
         raise ArgumentError.new("save data size does not match cartridge") unless data.size == @save_ram.size
         @save_ram.copy_from(data)
+        @cartridge_save_dirty = false
+      end
+
+      def cartridge_save_dirty? : Bool
+        @cartridge_save_dirty
+      end
+
+      def mark_cartridge_save_clean : Nil
+        @cartridge_save_dirty = false
       end
 
       # Resets CPU-visible peripheral state while retaining RAM and
@@ -178,6 +188,22 @@ module Swanium
 
       def load_dma_state(io : IO) : Nil
         @dma.load_state(io)
+      end
+
+      def save_eeprom_state(io : IO) : Nil
+        if eeprom = @eeprom
+          io.write_byte(1_u8)
+          eeprom.save_state(io)
+        else
+          io.write_byte(0_u8)
+        end
+      end
+
+      def load_eeprom_state(io : IO) : Nil
+        present = io.read_byte || raise IO::EOFError.new
+        raise ArgumentError.new("invalid cartridge EEPROM marker") if present > 1_u8
+        raise ArgumentError.new("save state EEPROM does not match cartridge") if (present == 1_u8) != !@eeprom.nil?
+        @eeprom.try(&.load_state(io))
       end
 
       def read_u8(address : UInt32) : UInt8
@@ -309,7 +335,10 @@ module Swanium
         when 0xC4_u8..0xC7_u8
           @ports[port] = value
         when 0xC8_u8
-          eeprom_control(value) if @eeprom
+          if @eeprom
+            eeprom_control(value)
+            @cartridge_save_dirty = true if (value >> 4).in?(2_u8, 4_u8)
+          end
         when 0xCA_u8
           @rtc.try(&.write_command(value))
         when 0xCB_u8
@@ -400,6 +429,7 @@ module Swanium
         raise ArgumentError.new("state RAM size does not match machine") unless work_ram.size == @work_ram.size && save_ram.size == @save_ram.size
         raise ArgumentError.new("state port file has invalid size") unless ports.size == @ports.size
         @work_ram.copy_from(work_ram)
+        @cartridge_save_dirty = true if @save_ram != save_ram
         @save_ram.copy_from(save_ram)
         @ports.copy_from(ports)
         @interrupts.restore_keys(keys)
@@ -443,7 +473,11 @@ module Swanium
 
       private def write_save_ram(address : UInt32, value : UInt8) : Nil
         return if @save_ram.empty? || !@save_ram_mapped
-        @save_ram[bank_index(effective_bank(@ram_bank, @ram_bank_hi), address, @save_ram.size)] = value
+        index = bank_index(effective_bank(@ram_bank, @ram_bank_hi), address, @save_ram.size)
+        if @save_ram[index] != value
+          @save_ram[index] = value
+          @cartridge_save_dirty = true
+        end
       end
 
       private def read_rom_bank(bank : UInt8, high : UInt8, address : UInt32) : UInt8

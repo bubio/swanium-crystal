@@ -21,7 +21,7 @@ describe Swanium::Core::SaveState do
     machine.cpu.registers.ax.should eq(0_u16)
     machine.cpu.registers.ip.should eq(1_u16)
     machine.cycles.should eq(1_u64)
-    machine.apu.samples_snapshot.should eq([0_i16, 0_i16])
+    machine.apu.samples_snapshot.should be_empty
     bus.read_u8(7_u32).should eq(0_u8)
     bus.read_u8(0x10000_u32).should eq(0xA5_u8)
     Swanium::Core::SaveState.dump(machine, bus).should eq(saved)
@@ -53,6 +53,25 @@ describe Swanium::Core::SaveState do
 
     expect_raises(Swanium::Core::SaveStateError, "truncated save state") do
       Swanium::Core::SaveState.load(truncated, machine, bus)
+    end
+
+    Swanium::Core::SaveState.dump(machine, bus).should eq(before)
+  end
+
+  it "normalizes malformed device payloads and rolls the machine back" do
+    machine = Swanium::Core::Machine.new
+    bus = Swanium::Core::WonderSwanBus.new
+    state = Swanium::Core::SaveState.dump(machine, bus)
+    ppu_io = IO::Memory.new
+    apu_io = IO::Memory.new
+    machine.ppu.save_state(ppu_io)
+    machine.apu.save_state(apu_io)
+    ppu_offset = state.size - ppu_io.size - apu_io.size
+    state[ppu_offset] = Swanium::Core::Ppu::SCREEN_HEIGHT.to_u8
+    before = Swanium::Core::SaveState.dump(machine, bus)
+
+    expect_raises(Swanium::Core::SaveStateError, "invalid save-state payload") do
+      Swanium::Core::SaveState.load(state, machine, bus)
     end
 
     Swanium::Core::SaveState.dump(machine, bus).should eq(before)

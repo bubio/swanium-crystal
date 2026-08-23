@@ -55,6 +55,7 @@ module Swanium
         when 0xB6_u8
           @ports[port] = value
           @ports[0xB4] &= ~value
+          refresh_serial_tx_irq
         else
           return false
         end

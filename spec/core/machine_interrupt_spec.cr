@@ -192,4 +192,38 @@ describe Swanium::Core::Machine do
     machine.cpu.registers.cs.should eq(0_u16)
     machine.cpu.registers.ip.should eq(3_u16)
   end
+
+  it "interrupts REP at an iteration boundary without restarting a completed REPE" do
+    bus = Swanium::Core::WonderSwanBus.new
+    bus.write_u8(0_u32, 0xF3_u8) # REPE CMPSB
+    bus.write_u8(1_u32, 0xA6_u8)
+    43.times do |index|
+      bus.write_u8(0x1000_u32 + index.to_u32, index.to_u8)
+      bus.write_u8(0x2000_u32 + index.to_u32, index.to_u8)
+    end
+    bus.write_u8(0x2000_u32 + 42_u32, 0xFF_u8)
+    bus.write_io(0xB0_u8, 0x40_u8)
+    bus.write_io(0xB2_u8, 0x80_u8)
+    bus.write_io(0xA4_u8, 1_u8)
+    bus.write_io(0xA2_u8, 0x01_u8)
+    bus.write_u16(0x11C_u32, 0x0300_u16)
+    bus.write_u16(0x11E_u32, 0_u16)
+    machine = Swanium::Core::Machine.new
+    machine.cpu.reset(0_u16, 0_u16)
+    machine.cpu.registers.ds = 0_u16
+    machine.cpu.registers.es = 0_u16
+    machine.cpu.registers.si = 0x1000_u16
+    machine.cpu.registers.di = 0x2000_u16
+    machine.cpu.registers.cx = 100_u16
+    machine.cpu.registers.ss = 0_u16
+    machine.cpu.registers.sp = 0x4000_u16
+    machine.cpu.flags.interrupt = true
+
+    43.times { machine.step(bus) }
+
+    machine.cpu.registers.ip.should eq(0x0300_u16)
+    machine.cpu.registers.cx.should eq(57_u16)
+    machine.cpu.registers.si.should eq(0x102B_u16)
+    bus.read_u16(0x3FFA_u32).should eq(2_u16)
+  end
 end

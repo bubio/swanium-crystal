@@ -135,6 +135,9 @@ module Swanium
           x = read_byte(io)
           y = read_byte(io)
           flags = read_byte(io)
+          unless tile <= 0x01FF_u16 && palette <= 0x07_u8 && (flags & 0xF0_u8) == 0_u8
+            raise ArgumentError.new("invalid serialized sprite")
+          end
           Sprite.new(tile, palette, x, y,
             (flags & 0x01_u8) != 0_u8, (flags & 0x02_u8) != 0_u8,
             (flags & 0x04_u8) != 0_u8, (flags & 0x08_u8) != 0_u8)

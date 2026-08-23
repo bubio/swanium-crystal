@@ -101,7 +101,7 @@ module Swanium
         remaining = read_port_u16(0x46_u8)
         if remaining == 0_u16
           @ports[0x48] &= 0x7F_u8
-          return true
+          return false
         end
 
         decrement = (@ports[0x48] & 0x40_u8) != 0_u8

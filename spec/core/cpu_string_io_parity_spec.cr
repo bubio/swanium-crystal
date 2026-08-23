@@ -33,6 +33,14 @@ private def string_io_cpu(code : Bytes) : Tuple(Swanium::Core::Cpu, StringIoMemo
   {cpu, memory}
 end
 
+private def complete_io_rep(cpu : Swanium::Core::Cpu, bus : Swanium::Core::MemoryBus) : Nil
+  start_ip = cpu.registers.ip
+  loop do
+    cpu.step(bus)
+    break unless cpu.registers.ip == start_ip
+  end
+end
+
 # One-to-one counterparts of the INS/OUTS cases in
 # crates/core/src/cpu/tests/v30_extensions.rs.
 describe "Rust V30 string I/O parity" do
@@ -100,7 +108,7 @@ describe "Rust V30 string I/O parity" do
     cpu.registers.cx = 3_u16
     cpu.registers.dx = 0x0020_u16
     cpu.registers.si = 0x0400_u16
-    cpu.step(memory)
+    complete_io_rep(cpu, memory)
     cpu.registers.cx.should eq(0_u16)
   end
 
@@ -108,7 +116,7 @@ describe "Rust V30 string I/O parity" do
     cpu, memory = string_io_cpu(Bytes[0xF3, 0x6C])
     cpu.registers.cx = 4_u16
     cpu.registers.di = 0x0500_u16
-    cpu.step(memory)
+    complete_io_rep(cpu, memory)
     cpu.registers.di.should eq(0x0504_u16)
   end
 end
