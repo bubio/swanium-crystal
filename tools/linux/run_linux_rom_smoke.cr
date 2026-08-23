@@ -1,5 +1,5 @@
 require "file_utils"
-require "../src/swanium/core/sha256"
+require "../../src/swanium/core/sha256"
 
 # Generates copyright-free horizontal and vertical WonderSwan cartridges and
 # runs the real Linux frontend for a bounded number of frames. The footer asks
