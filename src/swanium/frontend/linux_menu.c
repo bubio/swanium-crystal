@@ -359,8 +359,11 @@ void *swanium_linux_menu_build(const char *title, int volume, int initial_scale,
   gtk_box_pack_end(GTK_BOX(status_bar), status_fps_label, FALSE, FALSE, 0);
   update_chrome_layout();
   gtk_box_pack_start(GTK_BOX(box), status_bar, FALSE, FALSE, 0);
-  gtk_widget_show_all(window);
+  /* Mutter may choose the X11 window icon at map time. Realize the native
+   * window first so _NET_WM_ICON is present before the first map request. */
+  gtk_widget_realize(window);
   publish_window_icon(GTK_WINDOW(window));
+  gtk_widget_show_all(window);
   while (gtk_events_pending()) gtk_main_iteration();
   if (!gtk_widget_get_realized(game_area) || !gtk_widget_get_window(game_area)) {
     g_strlcpy(error_text, "GTK3 did not realize the game drawing area", sizeof error_text);
@@ -638,8 +641,9 @@ void swanium_linux_menu_settings(void) {
   GtkWidget *apply = gtk_button_new_with_label("Apply"); g_signal_connect(apply, "clicked", G_CALLBACK(finish_settings), GINT_TO_POINTER(530));
   gtk_container_add(GTK_CONTAINER(action_buttons), cancel); gtk_container_add(GTK_CONTAINER(action_buttons), apply);
   gtk_box_pack_end(GTK_BOX(root), action_buttons, FALSE, FALSE, 0);
-  gtk_widget_show_all(settings_window);
+  gtk_widget_realize(settings_window);
   publish_window_icon(GTK_WINDOW(settings_window));
+  gtk_widget_show_all(settings_window);
 }
 void swanium_linux_menu_smoke_open_settings(void) { action = SETTINGS; }
 int swanium_linux_menu_smoke_settings_visible(void) { return settings_window && gtk_widget_get_visible(settings_window); }
