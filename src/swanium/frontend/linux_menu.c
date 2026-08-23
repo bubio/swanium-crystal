@@ -233,7 +233,9 @@ static gboolean game_key_event(GtkWidget *widget, GdkEventKey *event, gpointer d
     pushed.key.keysym.sym = keycode;
     SDL_PushEvent(&pushed);
   }
-  return FALSE;
+  /* Stop propagation after forwarding a game key. The same handler is also
+   * attached to the top-level window for X11 automation that focuses it. */
+  return shortcut ? FALSE : TRUE;
 }
 
 static gboolean clear_keys(GtkWidget *widget, GdkEventFocus *event, gpointer data) {
@@ -274,6 +276,8 @@ void *swanium_linux_menu_build(const char *title, int volume, int initial_scale,
   gtk_window_set_title(GTK_WINDOW(window), "Swanium Crystal — Starting");
   g_signal_connect(window, "delete-event", G_CALLBACK(close_window), NULL);
   g_signal_connect(window, "focus-out-event", G_CALLBACK(clear_keys), NULL);
+  g_signal_connect(window, "key-press-event", G_CALLBACK(game_key_event), NULL);
+  g_signal_connect(window, "key-release-event", G_CALLBACK(game_key_event), NULL);
   GtkAccelGroup *accelerators = gtk_accel_group_new();
   gtk_window_add_accel_group(GTK_WINDOW(window), accelerators);
   GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
