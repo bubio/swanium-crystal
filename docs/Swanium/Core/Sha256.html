@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.17.1">
+<meta name="crystal_docs.project_version" content="main">
+<meta name="crystal_docs.project_name" content="swanium">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="swanium">
+  <title>Swanium::Core::Sha256 - swanium main</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          swanium
+        </a>
+      </h1>
+
+      <span class="project-version">
+        main
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list">
+    <ul>
+  
+  <li class="parent open current" data-id="swanium/Swanium" data-name="swanium">
+      <a href="../../Swanium.html">Swanium</a>
+      
+        <ul>
+  
+  <li class="parent open current" data-id="swanium/Swanium/Core" data-name="swanium::core">
+      <a href="../../Swanium/Core.html">Core</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Core/AluOperation" data-name="swanium::core::aluoperation">
+      <a href="../../Swanium/Core/AluOperation.html">AluOperation</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Apu" data-name="swanium::core::apu">
+      <a href="../../Swanium/Core/Apu.html">Apu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CartridgeEeprom" data-name="swanium::core::cartridgeeeprom">
+      <a href="../../Swanium/Core/CartridgeEeprom.html">CartridgeEeprom</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CartridgeHeader" data-name="swanium::core::cartridgeheader">
+      <a href="../../Swanium/Core/CartridgeHeader.html">CartridgeHeader</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CartridgeImage" data-name="swanium::core::cartridgeimage">
+      <a href="../../Swanium/Core/CartridgeImage.html">CartridgeImage</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Cpu" data-name="swanium::core::cpu">
+      <a href="../../Swanium/Core/Cpu.html">Cpu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CpuSnapshot" data-name="swanium::core::cpusnapshot">
+      <a href="../../Swanium/Core/CpuSnapshot.html">CpuSnapshot</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Flags" data-name="swanium::core::flags">
+      <a href="../../Swanium/Core/Flags.html">Flags</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/FlatMemory" data-name="swanium::core::flatmemory">
+      <a href="../../Swanium/Core/FlatMemory.html">FlatMemory</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/InstructionTrace" data-name="swanium::core::instructiontrace">
+      <a href="../../Swanium/Core/InstructionTrace.html">InstructionTrace</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Machine" data-name="swanium::core::machine">
+      <a href="../../Swanium/Core/Machine.html">Machine</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/MemoryBus" data-name="swanium::core::memorybus">
+      <a href="../../Swanium/Core/MemoryBus.html">MemoryBus</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/ModRm" data-name="swanium::core::modrm">
+      <a href="../../Swanium/Core/ModRm.html">ModRm</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/PcmSampleBuffer" data-name="swanium::core::pcmsamplebuffer">
+      <a href="../../Swanium/Core/PcmSampleBuffer.html">PcmSampleBuffer</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Ppu" data-name="swanium::core::ppu">
+      <a href="../../Swanium/Core/Ppu.html">Ppu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/RegisterOrMemory" data-name="swanium::core::registerormemory">
+      <a href="../../Swanium/Core/RegisterOrMemory.html">RegisterOrMemory</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Registers" data-name="swanium::core::registers">
+      <a href="../../Swanium/Core/Registers.html">Registers</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Rtc" data-name="swanium::core::rtc">
+      <a href="../../Swanium/Core/Rtc.html">Rtc</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/SaveMedium" data-name="swanium::core::savemedium">
+      <a href="../../Swanium/Core/SaveMedium.html">SaveMedium</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/SaveState" data-name="swanium::core::savestate">
+      <a href="../../Swanium/Core/SaveState.html">SaveState</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/SaveStateError" data-name="swanium::core::savestateerror">
+      <a href="../../Swanium/Core/SaveStateError.html">SaveStateError</a>
+      
+    </li>
+  
+  <li class=" current" data-id="swanium/Swanium/Core/Sha256" data-name="swanium::core::sha256">
+      <a href="../../Swanium/Core/Sha256.html">Sha256</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/ShiftOperation" data-name="swanium::core::shiftoperation">
+      <a href="../../Swanium/Core/ShiftOperation.html">ShiftOperation</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/V30AddressDecoder" data-name="swanium::core::v30addressdecoder">
+      <a href="../../Swanium/Core/V30AddressDecoder.html">V30AddressDecoder</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanBus" data-name="swanium::core::wonderswanbus">
+      <a href="../../Swanium/Core/WonderSwanBus.html">WonderSwanBus</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanDmaController" data-name="swanium::core::wonderswandmacontroller">
+      <a href="../../Swanium/Core/WonderSwanDmaController.html">WonderSwanDmaController</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanHyperVoice" data-name="swanium::core::wonderswanhypervoice">
+      <a href="../../Swanium/Core/WonderSwanHyperVoice.html">WonderSwanHyperVoice</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanInterrupt" data-name="swanium::core::wonderswaninterrupt">
+      <a href="../../Swanium/Core/WonderSwanInterrupt.html">WonderSwanInterrupt</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanInterruptController" data-name="swanium::core::wonderswaninterruptcontroller">
+      <a href="../../Swanium/Core/WonderSwanInterruptController.html">WonderSwanInterruptController</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanKey" data-name="swanium::core::wonderswankey">
+      <a href="../../Swanium/Core/WonderSwanKey.html">WonderSwanKey</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanModel" data-name="swanium::core::wonderswanmodel">
+      <a href="../../Swanium/Core/WonderSwanModel.html">WonderSwanModel</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanNoiseGenerator" data-name="swanium::core::wonderswannoisegenerator">
+      <a href="../../Swanium/Core/WonderSwanNoiseGenerator.html">WonderSwanNoiseGenerator</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanPalette" data-name="swanium::core::wonderswanpalette">
+      <a href="../../Swanium/Core/WonderSwanPalette.html">WonderSwanPalette</a>
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Core/WonderSwanSpriteLatch" data-name="swanium::core::wonderswanspritelatch">
+      <a href="../../Swanium/Core/WonderSwanSpriteLatch.html">WonderSwanSpriteLatch</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanSpriteLatch/Sprite" data-name="swanium::core::wonderswanspritelatch::sprite">
+      <a href="../../Swanium/Core/WonderSwanSpriteLatch/Sprite.html">Sprite</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanSweepGenerator" data-name="swanium::core::wonderswansweepgenerator">
+      <a href="../../Swanium/Core/WonderSwanSweepGenerator.html">WonderSwanSweepGenerator</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanVoiceChannel" data-name="swanium::core::wonderswanvoicechannel">
+      <a href="../../Swanium/Core/WonderSwanVoiceChannel.html">WonderSwanVoiceChannel</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanWaveGenerator" data-name="swanium::core::wonderswanwavegenerator">
+      <a href="../../Swanium/Core/WonderSwanWaveGenerator.html">WonderSwanWaveGenerator</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Frontend" data-name="swanium::frontend">
+      <a href="../../Swanium/Frontend.html">Frontend</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/Debugger" data-name="swanium::frontend::debugger">
+      <a href="../../Swanium/Frontend/Debugger.html">Debugger</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/InputBindings" data-name="swanium::frontend::inputbindings">
+      <a href="../../Swanium/Frontend/InputBindings.html">InputBindings</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/LinuxMenu" data-name="swanium::frontend::linuxmenu">
+      <a href="../../Swanium/Frontend/LinuxMenu.html">LinuxMenu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/MacosMenu" data-name="swanium::frontend::macosmenu">
+      <a href="../../Swanium/Frontend/MacosMenu.html">MacosMenu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/NativeControls" data-name="swanium::frontend::nativecontrols">
+      <a href="../../Swanium/Frontend/NativeControls.html">NativeControls</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/VideoTestPattern" data-name="swanium::frontend::videotestpattern">
+      <a href="../../Swanium/Frontend/VideoTestPattern.html">VideoTestPattern</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/WindowsMenu" data-name="swanium::frontend::windowsmenu">
+      <a href="../../Swanium/Frontend/WindowsMenu.html">WindowsMenu</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Platform" data-name="swanium::platform">
+      <a href="../../Swanium/Platform.html">Platform</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/AudioResampler" data-name="swanium::platform::audioresampler">
+      <a href="../../Swanium/Platform/AudioResampler.html">AudioResampler</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/RomLoader" data-name="swanium::platform::romloader">
+      <a href="../../Swanium/Platform/RomLoader.html">RomLoader</a>
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Platform/Sdl" data-name="swanium::platform::sdl">
+      <a href="../../Swanium/Platform/Sdl.html">Sdl</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/Sdl/WindowSession" data-name="swanium::platform::sdl::windowsession">
+      <a href="../../Swanium/Platform/Sdl/WindowSession.html">WindowSession</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/SdlError" data-name="swanium::platform::sdlerror">
+      <a href="../../Swanium/Platform/SdlError.html">SdlError</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/StateStore" data-name="swanium::platform::statestore">
+      <a href="../../Swanium/Platform/StateStore.html">StateStore</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+</ul>
+
+  </div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Swanium::<wbr>Core::<wbr>Sha256
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="extended-modules" class="anchor" href="#extended-modules">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Extended Modules
+  </h2>
+  <ul class="other-types-list">
+    
+      <li class="other-type"><a href="../../Swanium/Core/Sha256.html">Swanium::Core::Sha256</a></li>
+    
+  </ul>
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      <a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/sha256.cr#L1" target="_blank">
+        swanium/core/sha256.cr
+      </a>
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="K">
+        <strong>K</strong> = <code><span class="t">StaticArray</span>[<span class="n">1116352408_u32</span>, <span class="n">1899447441_u32</span>, <span class="n">3049323471_u32</span>, <span class="n">3921009573_u32</span>, <span class="n">961987163_u32</span>, <span class="n">1508970993_u32</span>, <span class="n">2453635748_u32</span>, <span class="n">2870763221_u32</span>, <span class="n">3624381080_u32</span>, <span class="n">310598401_u32</span>, <span class="n">607225278_u32</span>, <span class="n">1426881987_u32</span>, <span class="n">1925078388_u32</span>, <span class="n">2162078206_u32</span>, <span class="n">2614888103_u32</span>, <span class="n">3248222580_u32</span>, <span class="n">3835390401_u32</span>, <span class="n">4022224774_u32</span>, <span class="n">264347078_u32</span>, <span class="n">604807628_u32</span>, <span class="n">770255983_u32</span>, <span class="n">1249150122_u32</span>, <span class="n">1555081692_u32</span>, <span class="n">1996064986_u32</span>, <span class="n">2554220882_u32</span>, <span class="n">2821834349_u32</span>, <span class="n">2952996808_u32</span>, <span class="n">3210313671_u32</span>, <span class="n">3336571891_u32</span>, <span class="n">3584528711_u32</span>, <span class="n">113926993_u32</span>, <span class="n">338241895_u32</span>, <span class="n">666307205_u32</span>, <span class="n">773529912_u32</span>, <span class="n">1294757372_u32</span>, <span class="n">1396182291_u32</span>, <span class="n">1695183700_u32</span>, <span class="n">1986661051_u32</span>, <span class="n">2177026350_u32</span>, <span class="n">2456956037_u32</span>, <span class="n">2730485921_u32</span>, <span class="n">2820302411_u32</span>, <span class="n">3259730800_u32</span>, <span class="n">3345764771_u32</span>, <span class="n">3516065817_u32</span>, <span class="n">3600352804_u32</span>, <span class="n">4094571909_u32</span>, <span class="n">275423344_u32</span>, <span class="n">430227734_u32</span>, <span class="n">506948616_u32</span>, <span class="n">659060556_u32</span>, <span class="n">883997877_u32</span>, <span class="n">958139571_u32</span>, <span class="n">1322822218_u32</span>, <span class="n">1537002063_u32</span>, <span class="n">1747873779_u32</span>, <span class="n">1955562222_u32</span>, <span class="n">2024104815_u32</span>, <span class="n">2227730452_u32</span>, <span class="n">2361852424_u32</span>, <span class="n">2428436474_u32</span>, <span class="n">2756734187_u32</span>, <span class="n">3204031479_u32</span>, <span class="n">3329325298_u32</span>]</code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#digest%28data%3ABytes%29%3ABytes-instance-method" class="signature"><strong>#digest</strong>(data : Bytes) : Bytes</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#hexdigest%28data%3ABytes%29%3AString-instance-method" class="signature"><strong>#hexdigest</strong>(data : Bytes) : String</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="digest(data:Bytes):Bytes-instance-method">
+      <div class="signature">
+        
+        def <strong>digest</strong>(data : Bytes) : Bytes
+
+        <a class="method-permalink" href="#digest%28data%3ABytes%29%3ABytes-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/sha256.cr#L30" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="hexdigest(data:Bytes):String-instance-method">
+      <div class="signature">
+        
+        def <strong>hexdigest</strong>(data : Bytes) : String
+
+        <a class="method-permalink" href="#hexdigest%28data%3ABytes%29%3AString-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/sha256.cr#L23" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

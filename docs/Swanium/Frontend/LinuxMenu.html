@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.17.1">
+<meta name="crystal_docs.project_version" content="main">
+<meta name="crystal_docs.project_name" content="swanium">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="swanium">
+  <title>Swanium::Frontend::LinuxMenu - swanium main</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          swanium
+        </a>
+      </h1>
+
+      <span class="project-version">
+        main
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list">
+    <ul>
+  
+  <li class="parent open current" data-id="swanium/Swanium" data-name="swanium">
+      <a href="../../Swanium.html">Swanium</a>
+      
+        <ul>
+  
+  <li class="parent " data-id="swanium/Swanium/Core" data-name="swanium::core">
+      <a href="../../Swanium/Core.html">Core</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Core/AluOperation" data-name="swanium::core::aluoperation">
+      <a href="../../Swanium/Core/AluOperation.html">AluOperation</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Apu" data-name="swanium::core::apu">
+      <a href="../../Swanium/Core/Apu.html">Apu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CartridgeEeprom" data-name="swanium::core::cartridgeeeprom">
+      <a href="../../Swanium/Core/CartridgeEeprom.html">CartridgeEeprom</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CartridgeHeader" data-name="swanium::core::cartridgeheader">
+      <a href="../../Swanium/Core/CartridgeHeader.html">CartridgeHeader</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CartridgeImage" data-name="swanium::core::cartridgeimage">
+      <a href="../../Swanium/Core/CartridgeImage.html">CartridgeImage</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Cpu" data-name="swanium::core::cpu">
+      <a href="../../Swanium/Core/Cpu.html">Cpu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CpuSnapshot" data-name="swanium::core::cpusnapshot">
+      <a href="../../Swanium/Core/CpuSnapshot.html">CpuSnapshot</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Flags" data-name="swanium::core::flags">
+      <a href="../../Swanium/Core/Flags.html">Flags</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/FlatMemory" data-name="swanium::core::flatmemory">
+      <a href="../../Swanium/Core/FlatMemory.html">FlatMemory</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/InstructionTrace" data-name="swanium::core::instructiontrace">
+      <a href="../../Swanium/Core/InstructionTrace.html">InstructionTrace</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Machine" data-name="swanium::core::machine">
+      <a href="../../Swanium/Core/Machine.html">Machine</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/MemoryBus" data-name="swanium::core::memorybus">
+      <a href="../../Swanium/Core/MemoryBus.html">MemoryBus</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/ModRm" data-name="swanium::core::modrm">
+      <a href="../../Swanium/Core/ModRm.html">ModRm</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/PcmSampleBuffer" data-name="swanium::core::pcmsamplebuffer">
+      <a href="../../Swanium/Core/PcmSampleBuffer.html">PcmSampleBuffer</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Ppu" data-name="swanium::core::ppu">
+      <a href="../../Swanium/Core/Ppu.html">Ppu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/RegisterOrMemory" data-name="swanium::core::registerormemory">
+      <a href="../../Swanium/Core/RegisterOrMemory.html">RegisterOrMemory</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Registers" data-name="swanium::core::registers">
+      <a href="../../Swanium/Core/Registers.html">Registers</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Rtc" data-name="swanium::core::rtc">
+      <a href="../../Swanium/Core/Rtc.html">Rtc</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/SaveMedium" data-name="swanium::core::savemedium">
+      <a href="../../Swanium/Core/SaveMedium.html">SaveMedium</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/SaveState" data-name="swanium::core::savestate">
+      <a href="../../Swanium/Core/SaveState.html">SaveState</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/SaveStateError" data-name="swanium::core::savestateerror">
+      <a href="../../Swanium/Core/SaveStateError.html">SaveStateError</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Sha256" data-name="swanium::core::sha256">
+      <a href="../../Swanium/Core/Sha256.html">Sha256</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/ShiftOperation" data-name="swanium::core::shiftoperation">
+      <a href="../../Swanium/Core/ShiftOperation.html">ShiftOperation</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/V30AddressDecoder" data-name="swanium::core::v30addressdecoder">
+      <a href="../../Swanium/Core/V30AddressDecoder.html">V30AddressDecoder</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanBus" data-name="swanium::core::wonderswanbus">
+      <a href="../../Swanium/Core/WonderSwanBus.html">WonderSwanBus</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanDmaController" data-name="swanium::core::wonderswandmacontroller">
+      <a href="../../Swanium/Core/WonderSwanDmaController.html">WonderSwanDmaController</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanHyperVoice" data-name="swanium::core::wonderswanhypervoice">
+      <a href="../../Swanium/Core/WonderSwanHyperVoice.html">WonderSwanHyperVoice</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanInterrupt" data-name="swanium::core::wonderswaninterrupt">
+      <a href="../../Swanium/Core/WonderSwanInterrupt.html">WonderSwanInterrupt</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanInterruptController" data-name="swanium::core::wonderswaninterruptcontroller">
+      <a href="../../Swanium/Core/WonderSwanInterruptController.html">WonderSwanInterruptController</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanKey" data-name="swanium::core::wonderswankey">
+      <a href="../../Swanium/Core/WonderSwanKey.html">WonderSwanKey</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanModel" data-name="swanium::core::wonderswanmodel">
+      <a href="../../Swanium/Core/WonderSwanModel.html">WonderSwanModel</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanNoiseGenerator" data-name="swanium::core::wonderswannoisegenerator">
+      <a href="../../Swanium/Core/WonderSwanNoiseGenerator.html">WonderSwanNoiseGenerator</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanPalette" data-name="swanium::core::wonderswanpalette">
+      <a href="../../Swanium/Core/WonderSwanPalette.html">WonderSwanPalette</a>
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Core/WonderSwanSpriteLatch" data-name="swanium::core::wonderswanspritelatch">
+      <a href="../../Swanium/Core/WonderSwanSpriteLatch.html">WonderSwanSpriteLatch</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanSpriteLatch/Sprite" data-name="swanium::core::wonderswanspritelatch::sprite">
+      <a href="../../Swanium/Core/WonderSwanSpriteLatch/Sprite.html">Sprite</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanSweepGenerator" data-name="swanium::core::wonderswansweepgenerator">
+      <a href="../../Swanium/Core/WonderSwanSweepGenerator.html">WonderSwanSweepGenerator</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanVoiceChannel" data-name="swanium::core::wonderswanvoicechannel">
+      <a href="../../Swanium/Core/WonderSwanVoiceChannel.html">WonderSwanVoiceChannel</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanWaveGenerator" data-name="swanium::core::wonderswanwavegenerator">
+      <a href="../../Swanium/Core/WonderSwanWaveGenerator.html">WonderSwanWaveGenerator</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent open current" data-id="swanium/Swanium/Frontend" data-name="swanium::frontend">
+      <a href="../../Swanium/Frontend.html">Frontend</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/Debugger" data-name="swanium::frontend::debugger">
+      <a href="../../Swanium/Frontend/Debugger.html">Debugger</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/InputBindings" data-name="swanium::frontend::inputbindings">
+      <a href="../../Swanium/Frontend/InputBindings.html">InputBindings</a>
+      
+    </li>
+  
+  <li class=" current" data-id="swanium/Swanium/Frontend/LinuxMenu" data-name="swanium::frontend::linuxmenu">
+      <a href="../../Swanium/Frontend/LinuxMenu.html">LinuxMenu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/MacosMenu" data-name="swanium::frontend::macosmenu">
+      <a href="../../Swanium/Frontend/MacosMenu.html">MacosMenu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/NativeControls" data-name="swanium::frontend::nativecontrols">
+      <a href="../../Swanium/Frontend/NativeControls.html">NativeControls</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/VideoTestPattern" data-name="swanium::frontend::videotestpattern">
+      <a href="../../Swanium/Frontend/VideoTestPattern.html">VideoTestPattern</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/WindowsMenu" data-name="swanium::frontend::windowsmenu">
+      <a href="../../Swanium/Frontend/WindowsMenu.html">WindowsMenu</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Platform" data-name="swanium::platform">
+      <a href="../../Swanium/Platform.html">Platform</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/AudioResampler" data-name="swanium::platform::audioresampler">
+      <a href="../../Swanium/Platform/AudioResampler.html">AudioResampler</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/RomLoader" data-name="swanium::platform::romloader">
+      <a href="../../Swanium/Platform/RomLoader.html">RomLoader</a>
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Platform/Sdl" data-name="swanium::platform::sdl">
+      <a href="../../Swanium/Platform/Sdl.html">Sdl</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/Sdl/WindowSession" data-name="swanium::platform::sdl::windowsession">
+      <a href="../../Swanium/Platform/Sdl/WindowSession.html">WindowSession</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/SdlError" data-name="swanium::platform::sdlerror">
+      <a href="../../Swanium/Platform/SdlError.html">SdlError</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/StateStore" data-name="swanium::platform::statestore">
+      <a href="../../Swanium/Platform/StateStore.html">StateStore</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+</ul>
+
+  </div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> Swanium::<wbr>Frontend::<wbr>LinuxMenu
+
+</h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      <a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L39" target="_blank">
+        swanium/frontend/linux_menu.cr
+      </a>
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="ABOUT">
+        <strong>ABOUT</strong> = <code><span class="n">41</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="CLEAR_RECENT">
+        <strong>CLEAR_RECENT</strong> = <code><span class="n">310</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="FULLSCREEN">
+        <strong>FULLSCREEN</strong> = <code><span class="n">20</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="LOAD_STATE_BASE">
+        <strong>LOAD_STATE_BASE</strong> = <code><span class="n">200</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="OPEN_ROM">
+        <strong>OPEN_ROM</strong> = <code><span class="n">1</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="PAUSE">
+        <strong>PAUSE</strong> = <code><span class="n">4</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="QUIT">
+        <strong>QUIT</strong> = <code><span class="n">43</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RECENT_BASE">
+        <strong>RECENT_BASE</strong> = <code><span class="n">300</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RENDER_LINEAR">
+        <strong>RENDER_LINEAR</strong> = <code><span class="n">32</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RENDER_NEAREST">
+        <strong>RENDER_NEAREST</strong> = <code><span class="n">31</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="RESET">
+        <strong>RESET</strong> = <code><span class="n">5</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="SAVE_STATE_BASE">
+        <strong>SAVE_STATE_BASE</strong> = <code><span class="n">100</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="SCALE_1">
+        <strong>SCALE_1</strong> = <code><span class="n">11</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="SCALE_2">
+        <strong>SCALE_2</strong> = <code><span class="n">12</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="SCALE_3">
+        <strong>SCALE_3</strong> = <code><span class="n">13</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="SCALE_4">
+        <strong>SCALE_4</strong> = <code><span class="n">14</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="SETTINGS">
+        <strong>SETTINGS</strong> = <code><span class="n">42</span></code>
+      </dt>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#about%3ANil-class-method" class="signature"><strong>.about</strong> : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#build%28title%3AString%2Cvolume%3AInt32%2Cscale%3AInt32%2Cwidth%3AInt32%2Cheight%3AInt32%2Cx%3AInt32%2Cy%3AInt32%29%3APointer%28Void%29-class-method" class="signature"><strong>.build</strong>(title : String, volume : Int32, scale : Int32, width : Int32, height : Int32, x : Int32, y : Int32) : Pointer(Void)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#chrome_min_widths%3ATuple%28Int32%2CInt32%29-class-method" class="signature"><strong>.chrome_min_widths</strong> : Tuple(Int32, Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#destroy%3ANil-class-method" class="signature"><strong>.destroy</strong> : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#error%28value%3AString%29%3ANil-class-method" class="signature"><strong>.error</strong>(value : String) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#error_text%3AString-class-method" class="signature"><strong>.error_text</strong> : String</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#fullscreen%3D%28value%3ABool%29%3ANil-class-method" class="signature"><strong>.fullscreen=</strong>(value : Bool) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#fullscreen%3F%3ABool-class-method" class="signature"><strong>.fullscreen?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#game_scale_factor%3AInt32-class-method" class="signature"><strong>.game_scale_factor</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#game_size%3ATuple%28Int32%2CInt32%29-class-method" class="signature"><strong>.game_size</strong> : Tuple(Int32, Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#key_down%3F%28scancode%3AInt32%29%3ABool-class-method" class="signature"><strong>.key_down?</strong>(scancode : Int32) : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#open_rom%3AString%7CNil-class-method" class="signature"><strong>.open_rom</strong> : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#present%3ANil-class-method" class="signature"><strong>.present</strong> : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pump%3ANil-class-method" class="signature"><strong>.pump</strong> : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#recent%3D%28paths%3AArray%28String%29%29%3ANil-class-method" class="signature"><strong>.recent=</strong>(paths : Array(String)) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#recent_path%28index%3AInt32%29%3AString%7CNil-class-method" class="signature"><strong>.recent_path</strong>(index : Int32) : String | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#resize_game%28width%3AInt32%2Cheight%3AInt32%2Cscale%3AInt32%29%3ANil-class-method" class="signature"><strong>.resize_game</strong>(width : Int32, height : Int32, scale : Int32) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#settings%3ANil-class-method" class="signature"><strong>.settings</strong> : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#settings_sync%28keyboard%3AArray%28String%29%2Cbuttons%3AArray%28String%29%2Cdirections%3AArray%28Int32%29%29%3ANil-class-method" class="signature"><strong>.settings_sync</strong>(keyboard : Array(String), buttons : Array(String), directions : Array(Int32)) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#smoke_direction%28index%3AInt32%29%3AInt32-class-method" class="signature"><strong>.smoke_direction</strong>(index : Int32) : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#smoke_finish_settings%28apply%3ABool%29%3ANil-class-method" class="signature"><strong>.smoke_finish_settings</strong>(apply : Bool) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#smoke_open_settings%3ANil-class-method" class="signature"><strong>.smoke_open_settings</strong> : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#smoke_set_direction%28index%3AInt32%2Cdestination%3AInt32%29%3ANil-class-method" class="signature"><strong>.smoke_set_direction</strong>(index : Int32, destination : Int32) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#smoke_settings_visible%3F%3ABool-class-method" class="signature"><strong>.smoke_settings_visible?</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#state%28paused%3ABool%2Cscale%3AInt32%2Cfullscreen%3ABool%2Crenderer%3AInt32%29%3ANil-class-method" class="signature"><strong>.state</strong>(paused : Bool, scale : Int32, fullscreen : Bool, renderer : Int32) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#state_slots%3D%28value%3ATuple%28Array%28String%29%2CArray%28Bool%29%29%29%3ANil-class-method" class="signature"><strong>.state_slots=</strong>(value : Tuple(Array(String), Array(Bool))) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#status%28title%3AString%2Cfps%3AString%29%3ANil-class-method" class="signature"><strong>.status</strong>(title : String, fps : String) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#take_action%3AInt32-class-method" class="signature"><strong>.take_action</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#volume%3AInt32-class-method" class="signature"><strong>.volume</strong> : Int32</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#window_position%3ATuple%28Int32%2CInt32%29-class-method" class="signature"><strong>.window_position</strong> : Tuple(Int32, Int32)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#window_resizable%3F%3ABool-class-method" class="signature"><strong>.window_resizable?</strong> : Bool</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="about:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>about</strong> : Nil
+
+        <a class="method-permalink" href="#about%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L101" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="build(title:String,volume:Int32,scale:Int32,width:Int32,height:Int32,x:Int32,y:Int32):Pointer(Void)-class-method">
+      <div class="signature">
+        
+        def self.<strong>build</strong>(title : String, volume : Int32, scale : Int32, width : Int32, height : Int32, x : Int32, y : Int32) : Pointer(Void)
+
+        <a class="method-permalink" href="#build%28title%3AString%2Cvolume%3AInt32%2Cscale%3AInt32%2Cwidth%3AInt32%2Cheight%3AInt32%2Cx%3AInt32%2Cy%3AInt32%29%3APointer%28Void%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L44" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="chrome_min_widths:Tuple(Int32,Int32)-class-method">
+      <div class="signature">
+        
+        def self.<strong>chrome_min_widths</strong> : Tuple(Int32, Int32)
+
+        <a class="method-permalink" href="#chrome_min_widths%3ATuple%28Int32%2CInt32%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L158" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="destroy:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>destroy</strong> : Nil
+
+        <a class="method-permalink" href="#destroy%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L174" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="error(value:String):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>error</strong>(value : String) : Nil
+
+        <a class="method-permalink" href="#error%28value%3AString%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L97" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="error_text:String-class-method">
+      <div class="signature">
+        
+        def self.<strong>error_text</strong> : String
+
+        <a class="method-permalink" href="#error_text%3AString-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L48" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="fullscreen=(value:Bool):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>fullscreen=</strong>(value : Bool) : Nil
+
+        <a class="method-permalink" href="#fullscreen%3D%28value%3ABool%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L162" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="fullscreen?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>fullscreen?</strong> : Bool
+
+        <a class="method-permalink" href="#fullscreen%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L166" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="game_scale_factor:Int32-class-method">
+      <div class="signature">
+        
+        def self.<strong>game_scale_factor</strong> : Int32
+
+        <a class="method-permalink" href="#game_scale_factor%3AInt32-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L143" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="game_size:Tuple(Int32,Int32)-class-method">
+      <div class="signature">
+        
+        def self.<strong>game_size</strong> : Tuple(Int32, Int32)
+
+        <a class="method-permalink" href="#game_size%3ATuple%28Int32%2CInt32%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L139" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="key_down?(scancode:Int32):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>key_down?</strong>(scancode : Int32) : Bool
+
+        <a class="method-permalink" href="#key_down%3F%28scancode%3AInt32%29%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L93" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="open_rom:String|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>open_rom</strong> : String | Nil
+
+        <a class="method-permalink" href="#open_rom%3AString%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L65" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="present:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>present</strong> : Nil
+
+        <a class="method-permalink" href="#present%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L57" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pump:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>pump</strong> : Nil
+
+        <a class="method-permalink" href="#pump%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L53" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="recent=(paths:Array(String)):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>recent=</strong>(paths : Array(String)) : Nil
+
+        <a class="method-permalink" href="#recent%3D%28paths%3AArray%28String%29%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L73" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="recent_path(index:Int32):String|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>recent_path</strong>(index : Int32) : String | Nil
+
+        <a class="method-permalink" href="#recent_path%28index%3AInt32%29%3AString%7CNil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L78" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="resize_game(width:Int32,height:Int32,scale:Int32):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>resize_game</strong>(width : Int32, height : Int32, scale : Int32) : Nil
+
+        <a class="method-permalink" href="#resize_game%28width%3AInt32%2Cheight%3AInt32%2Cscale%3AInt32%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L135" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="settings:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>settings</strong> : Nil
+
+        <a class="method-permalink" href="#settings%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L105" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="settings_sync(keyboard:Array(String),buttons:Array(String),directions:Array(Int32)):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>settings_sync</strong>(keyboard : Array(String), buttons : Array(String), directions : Array(Int32)) : Nil
+
+        <a class="method-permalink" href="#settings_sync%28keyboard%3AArray%28String%29%2Cbuttons%3AArray%28String%29%2Cdirections%3AArray%28Int32%29%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L129" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="smoke_direction(index:Int32):Int32-class-method">
+      <div class="signature">
+        
+        def self.<strong>smoke_direction</strong>(index : Int32) : Int32
+
+        <a class="method-permalink" href="#smoke_direction%28index%3AInt32%29%3AInt32-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L121" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="smoke_finish_settings(apply:Bool):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>smoke_finish_settings</strong>(apply : Bool) : Nil
+
+        <a class="method-permalink" href="#smoke_finish_settings%28apply%3ABool%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L117" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="smoke_open_settings:Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>smoke_open_settings</strong> : Nil
+
+        <a class="method-permalink" href="#smoke_open_settings%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L109" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="smoke_set_direction(index:Int32,destination:Int32):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>smoke_set_direction</strong>(index : Int32, destination : Int32) : Nil
+
+        <a class="method-permalink" href="#smoke_set_direction%28index%3AInt32%2Cdestination%3AInt32%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L125" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="smoke_settings_visible?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>smoke_settings_visible?</strong> : Bool
+
+        <a class="method-permalink" href="#smoke_settings_visible%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L113" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="state(paused:Bool,scale:Int32,fullscreen:Bool,renderer:Int32):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>state</strong>(paused : Bool, scale : Int32, fullscreen : Bool, renderer : Int32) : Nil
+
+        <a class="method-permalink" href="#state%28paused%3ABool%2Cscale%3AInt32%2Cfullscreen%3ABool%2Crenderer%3AInt32%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L170" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="state_slots=(value:Tuple(Array(String),Array(Bool))):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>state_slots=</strong>(value : Tuple(Array(String), Array(Bool))) : Nil
+
+        <a class="method-permalink" href="#state_slots%3D%28value%3ATuple%28Array%28String%29%2CArray%28Bool%29%29%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L82" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="status(title:String,fps:String):Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>status</strong>(title : String, fps : String) : Nil
+
+        <a class="method-permalink" href="#status%28title%3AString%2Cfps%3AString%29%3ANil-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L69" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="take_action:Int32-class-method">
+      <div class="signature">
+        
+        def self.<strong>take_action</strong> : Int32
+
+        <a class="method-permalink" href="#take_action%3AInt32-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L61" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="volume:Int32-class-method">
+      <div class="signature">
+        
+        def self.<strong>volume</strong> : Int32
+
+        <a class="method-permalink" href="#volume%3AInt32-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L89" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="window_position:Tuple(Int32,Int32)-class-method">
+      <div class="signature">
+        
+        def self.<strong>window_position</strong> : Tuple(Int32, Int32)
+
+        <a class="method-permalink" href="#window_position%3ATuple%28Int32%2CInt32%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L151" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="window_resizable?:Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>window_resizable?</strong> : Bool
+
+        <a class="method-permalink" href="#window_resizable%3F%3ABool-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/frontend/linux_menu.cr#L147" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+flowchart TD
+
+subgraph group_core["Emulation Core"]
+  node_machine{{"Machine<br/>emulation orchestrator<br/>[machine.cr]"}}
+  node_hardware["Hardware map<br/>machine composition<br/>[hardware.cr]"]
+  node_cpu["V30 CPU state<br/>CPU execution<br/>[cpu.cr]"]
+  node_bus["Memory bus<br/>address routing<br/>[memory_bus.cr]"]
+  node_interrupt_dma["Interrupts and DMA<br/>hardware controllers"]
+  node_cartridge["Cartridge<br/>mapper and writable media<br/>[cartridge.cr]"]
+  node_rtc_state["RTC and save state<br/>core serialization<br/>[save_state.cr]"]
+  node_ppu["PPU render state<br/>video hardware<br/>[ppu.cr]"]
+  node_apu["APU PCM buffer<br/>audio hardware<br/>[apu.cr]"]
+end
+
+subgraph group_host["Host Platform"]
+  node_rom_loader["ROM loader<br/>ROM validation<br/>[rom_loader.cr]"]
+  node_sdl["SDL platform<br/>video input audio<br/>[sdl.cr]"]
+  node_resampler["Audio resampler<br/>host audio output<br/>[audio_resampler.cr]"]
+  node_state_store[("State store<br/>host persistence<br/>[state_store.cr]")]
+end
+
+subgraph group_frontend["Frontend Controls"]
+  node_input["Input bindings<br/>emulator actions<br/>[input_bindings.cr]"]
+  node_debugger["Debugger<br/>debug controls<br/>[debugger.cr]"]
+  node_native_controls["Native controls<br/>OS menu adapters<br/>[native_controls.cr]"]
+  node_menus["Platform menus<br/>macOS Linux Windows menus<br/>[linux_menu.cr]"]
+end
+
+subgraph group_delivery["Release Delivery"]
+  node_release_ci["Release workflow<br/>CI publishing"]
+  node_macos_packaging["macOS packaging<br/>app bundle packaging"]
+  node_windows_packaging["Windows packaging<br/>ZIP packaging"]
+end
+
+node_entry["Application entry<br/>Crystal executable<br/>[swanium.cr]"]
+
+node_entry -->|"loads ROM"| node_rom_loader
+node_entry -->|"starts emulation"| node_machine
+node_rom_loader -->|"creates"| node_cartridge
+node_machine -->|"coordinates"| node_hardware
+node_hardware -->|"contains"| node_cpu
+node_cpu -->|"memory accesses"| node_bus
+node_bus -->|"mapped ROM/media"| node_cartridge
+node_bus -->|"mapped video registers"| node_ppu
+node_bus -->|"mapped audio registers"| node_apu
+node_machine -->|"services"| node_interrupt_dma
+node_machine -->|"advances"| node_ppu
+node_machine -->|"advances"| node_apu
+node_ppu -->|"framebuffer presentation"| node_sdl
+node_apu -->|"PCM"| node_resampler
+node_resampler -->|"SDL audio"| node_sdl
+node_cartridge -->|"persistent media"| node_state_store
+node_rtc_state -->|"save slots and RTC"| node_state_store
+node_machine -->|"serializes state"| node_rtc_state
+node_sdl -->|"input events"| node_input
+node_input -->|"emulator actions"| node_machine
+node_debugger -->|"inspection and control"| node_machine
+node_native_controls -->|"platform implementation"| node_menus
+node_menus -->|"menu actions"| node_machine
+node_release_ci -->|"builds bundle"| node_macos_packaging
+node_release_ci -->|"builds ZIP"| node_windows_packaging
+
+click node_entry "https://github.com/bubio/swanium-crystal/blob/main/src/swanium.cr"
+click node_rom_loader "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/platform/rom_loader.cr"
+click node_machine "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/core/machine.cr"
+click node_hardware "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/core/hardware.cr"
+click node_cpu "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/core/cpu.cr"
+click node_bus "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/core/memory_bus.cr"
+click node_interrupt_dma "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/core/interrupt_controller.cr"
+click node_cartridge "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/core/cartridge.cr"
+click node_rtc_state "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/core/save_state.cr"
+click node_ppu "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/core/ppu.cr"
+click node_apu "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/core/apu.cr"
+click node_sdl "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/platform/sdl.cr"
+click node_resampler "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/platform/audio_resampler.cr"
+click node_state_store "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/platform/state_store.cr"
+click node_input "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/frontend/input_bindings.cr"
+click node_debugger "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/frontend/debugger.cr"
+click node_native_controls "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/frontend/native_controls.cr"
+click node_menus "https://github.com/bubio/swanium-crystal/blob/main/src/swanium/frontend/linux_menu.cr"
+click node_release_ci "https://github.com/bubio/swanium-crystal/blob/main/.github/workflows/publish-release-assets.yml"
+click node_macos_packaging "https://github.com/bubio/swanium-crystal/blob/main/tools/macos/package_macos_app.sh"
+click node_windows_packaging "https://github.com/bubio/swanium-crystal/blob/main/tools/windows/package_windows.ps1"
+
+classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+class node_machine,node_hardware,node_cpu,node_bus,node_interrupt_dma,node_cartridge,node_rtc_state,node_ppu,node_apu toneBlue
+class node_rom_loader,node_sdl,node_resampler,node_state_store toneAmber
+class node_input,node_debugger,node_native_controls,node_menus toneMint
+class node_release_ci,node_macos_packaging,node_windows_packaging toneRose
+class node_entry toneNeutral

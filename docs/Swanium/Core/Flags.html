@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.17.1">
+<meta name="crystal_docs.project_version" content="main">
+<meta name="crystal_docs.project_name" content="swanium">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="swanium">
+  <title>Swanium::Core::Flags - swanium main</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          swanium
+        </a>
+      </h1>
+
+      <span class="project-version">
+        main
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list">
+    <ul>
+  
+  <li class="parent open current" data-id="swanium/Swanium" data-name="swanium">
+      <a href="../../Swanium.html">Swanium</a>
+      
+        <ul>
+  
+  <li class="parent open current" data-id="swanium/Swanium/Core" data-name="swanium::core">
+      <a href="../../Swanium/Core.html">Core</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Core/AluOperation" data-name="swanium::core::aluoperation">
+      <a href="../../Swanium/Core/AluOperation.html">AluOperation</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Apu" data-name="swanium::core::apu">
+      <a href="../../Swanium/Core/Apu.html">Apu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CartridgeEeprom" data-name="swanium::core::cartridgeeeprom">
+      <a href="../../Swanium/Core/CartridgeEeprom.html">CartridgeEeprom</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CartridgeHeader" data-name="swanium::core::cartridgeheader">
+      <a href="../../Swanium/Core/CartridgeHeader.html">CartridgeHeader</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CartridgeImage" data-name="swanium::core::cartridgeimage">
+      <a href="../../Swanium/Core/CartridgeImage.html">CartridgeImage</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Cpu" data-name="swanium::core::cpu">
+      <a href="../../Swanium/Core/Cpu.html">Cpu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CpuSnapshot" data-name="swanium::core::cpusnapshot">
+      <a href="../../Swanium/Core/CpuSnapshot.html">CpuSnapshot</a>
+      
+    </li>
+  
+  <li class=" current" data-id="swanium/Swanium/Core/Flags" data-name="swanium::core::flags">
+      <a href="../../Swanium/Core/Flags.html">Flags</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/FlatMemory" data-name="swanium::core::flatmemory">
+      <a href="../../Swanium/Core/FlatMemory.html">FlatMemory</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/InstructionTrace" data-name="swanium::core::instructiontrace">
+      <a href="../../Swanium/Core/InstructionTrace.html">InstructionTrace</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Machine" data-name="swanium::core::machine">
+      <a href="../../Swanium/Core/Machine.html">Machine</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/MemoryBus" data-name="swanium::core::memorybus">
+      <a href="../../Swanium/Core/MemoryBus.html">MemoryBus</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/ModRm" data-name="swanium::core::modrm">
+      <a href="../../Swanium/Core/ModRm.html">ModRm</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/PcmSampleBuffer" data-name="swanium::core::pcmsamplebuffer">
+      <a href="../../Swanium/Core/PcmSampleBuffer.html">PcmSampleBuffer</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Ppu" data-name="swanium::core::ppu">
+      <a href="../../Swanium/Core/Ppu.html">Ppu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/RegisterOrMemory" data-name="swanium::core::registerormemory">
+      <a href="../../Swanium/Core/RegisterOrMemory.html">RegisterOrMemory</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Registers" data-name="swanium::core::registers">
+      <a href="../../Swanium/Core/Registers.html">Registers</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Rtc" data-name="swanium::core::rtc">
+      <a href="../../Swanium/Core/Rtc.html">Rtc</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/SaveMedium" data-name="swanium::core::savemedium">
+      <a href="../../Swanium/Core/SaveMedium.html">SaveMedium</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/SaveState" data-name="swanium::core::savestate">
+      <a href="../../Swanium/Core/SaveState.html">SaveState</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/SaveStateError" data-name="swanium::core::savestateerror">
+      <a href="../../Swanium/Core/SaveStateError.html">SaveStateError</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Sha256" data-name="swanium::core::sha256">
+      <a href="../../Swanium/Core/Sha256.html">Sha256</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/ShiftOperation" data-name="swanium::core::shiftoperation">
+      <a href="../../Swanium/Core/ShiftOperation.html">ShiftOperation</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/V30AddressDecoder" data-name="swanium::core::v30addressdecoder">
+      <a href="../../Swanium/Core/V30AddressDecoder.html">V30AddressDecoder</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanBus" data-name="swanium::core::wonderswanbus">
+      <a href="../../Swanium/Core/WonderSwanBus.html">WonderSwanBus</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanDmaController" data-name="swanium::core::wonderswandmacontroller">
+      <a href="../../Swanium/Core/WonderSwanDmaController.html">WonderSwanDmaController</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanHyperVoice" data-name="swanium::core::wonderswanhypervoice">
+      <a href="../../Swanium/Core/WonderSwanHyperVoice.html">WonderSwanHyperVoice</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanInterrupt" data-name="swanium::core::wonderswaninterrupt">
+      <a href="../../Swanium/Core/WonderSwanInterrupt.html">WonderSwanInterrupt</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanInterruptController" data-name="swanium::core::wonderswaninterruptcontroller">
+      <a href="../../Swanium/Core/WonderSwanInterruptController.html">WonderSwanInterruptController</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanKey" data-name="swanium::core::wonderswankey">
+      <a href="../../Swanium/Core/WonderSwanKey.html">WonderSwanKey</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanModel" data-name="swanium::core::wonderswanmodel">
+      <a href="../../Swanium/Core/WonderSwanModel.html">WonderSwanModel</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanNoiseGenerator" data-name="swanium::core::wonderswannoisegenerator">
+      <a href="../../Swanium/Core/WonderSwanNoiseGenerator.html">WonderSwanNoiseGenerator</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanPalette" data-name="swanium::core::wonderswanpalette">
+      <a href="../../Swanium/Core/WonderSwanPalette.html">WonderSwanPalette</a>
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Core/WonderSwanSpriteLatch" data-name="swanium::core::wonderswanspritelatch">
+      <a href="../../Swanium/Core/WonderSwanSpriteLatch.html">WonderSwanSpriteLatch</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanSpriteLatch/Sprite" data-name="swanium::core::wonderswanspritelatch::sprite">
+      <a href="../../Swanium/Core/WonderSwanSpriteLatch/Sprite.html">Sprite</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanSweepGenerator" data-name="swanium::core::wonderswansweepgenerator">
+      <a href="../../Swanium/Core/WonderSwanSweepGenerator.html">WonderSwanSweepGenerator</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanVoiceChannel" data-name="swanium::core::wonderswanvoicechannel">
+      <a href="../../Swanium/Core/WonderSwanVoiceChannel.html">WonderSwanVoiceChannel</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanWaveGenerator" data-name="swanium::core::wonderswanwavegenerator">
+      <a href="../../Swanium/Core/WonderSwanWaveGenerator.html">WonderSwanWaveGenerator</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Frontend" data-name="swanium::frontend">
+      <a href="../../Swanium/Frontend.html">Frontend</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/Debugger" data-name="swanium::frontend::debugger">
+      <a href="../../Swanium/Frontend/Debugger.html">Debugger</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/InputBindings" data-name="swanium::frontend::inputbindings">
+      <a href="../../Swanium/Frontend/InputBindings.html">InputBindings</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/LinuxMenu" data-name="swanium::frontend::linuxmenu">
+      <a href="../../Swanium/Frontend/LinuxMenu.html">LinuxMenu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/MacosMenu" data-name="swanium::frontend::macosmenu">
+      <a href="../../Swanium/Frontend/MacosMenu.html">MacosMenu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/NativeControls" data-name="swanium::frontend::nativecontrols">
+      <a href="../../Swanium/Frontend/NativeControls.html">NativeControls</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/VideoTestPattern" data-name="swanium::frontend::videotestpattern">
+      <a href="../../Swanium/Frontend/VideoTestPattern.html">VideoTestPattern</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/WindowsMenu" data-name="swanium::frontend::windowsmenu">
+      <a href="../../Swanium/Frontend/WindowsMenu.html">WindowsMenu</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Platform" data-name="swanium::platform">
+      <a href="../../Swanium/Platform.html">Platform</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/AudioResampler" data-name="swanium::platform::audioresampler">
+      <a href="../../Swanium/Platform/AudioResampler.html">AudioResampler</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/RomLoader" data-name="swanium::platform::romloader">
+      <a href="../../Swanium/Platform/RomLoader.html">RomLoader</a>
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Platform/Sdl" data-name="swanium::platform::sdl">
+      <a href="../../Swanium/Platform/Sdl.html">Sdl</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/Sdl/WindowSession" data-name="swanium::platform::sdl::windowsession">
+      <a href="../../Swanium/Platform/Sdl/WindowSession.html">WindowSession</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/SdlError" data-name="swanium::platform::sdlerror">
+      <a href="../../Swanium/Platform/SdlError.html">SdlError</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/StateStore" data-name="swanium::platform::statestore">
+      <a href="../../Swanium/Platform/StateStore.html">StateStore</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+</ul>
+
+  </div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    struct
+  </span> Swanium::<wbr>Core::<wbr>Flags
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Swanium/Core/Flags.html">Swanium::Core::Flags</a></li><li class="superclass">Struct</li><li class="superclass">Value</li><li class="superclass">Object</li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>V30 FLAGS register. Bit 1 always reads as one, matching 8086 behavior.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      <a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L4" target="_blank">
+        swanium/core/flags.cr
+      </a>
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#from_u16%28value%3AUInt16%29%3AFlags-class-method" class="signature"><strong>.from_u16</strong>(value : UInt16) : Flags</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#new%28carry%3ABool%3Dfalse%2Cparity%3ABool%3Dfalse%2Cauxiliary_carry%3ABool%3Dfalse%2Czero%3ABool%3Dfalse%2Csign%3ABool%3Dfalse%2Ctrap%3ABool%3Dfalse%2Cinterrupt%3ABool%3Dfalse%2Cdirection%3ABool%3Dfalse%2Coverflow%3ABool%3Dfalse%29-class-method" class="signature"><strong>.new</strong>(carry : Bool = <span class="n">false</span>, parity : Bool = <span class="n">false</span>, auxiliary_carry : Bool = <span class="n">false</span>, zero : Bool = <span class="n">false</span>, sign : Bool = <span class="n">false</span>, trap : Bool = <span class="n">false</span>, interrupt : Bool = <span class="n">false</span>, direction : Bool = <span class="n">false</span>, overflow : Bool = <span class="n">false</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#parity_even%3F%28value%3AUInt8%29%3ABool-class-method" class="signature"><strong>.parity_even?</strong>(value : UInt8) : Bool</a>
+        
+          <div class="summary"><p>The parity flag covers only the least-significant result byte.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#auxiliary_carry%3ABool-instance-method" class="signature"><strong>#auxiliary_carry</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#auxiliary_carry%3D%28auxiliary_carry%3ABool%29-instance-method" class="signature"><strong>#auxiliary_carry=</strong>(auxiliary_carry : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#carry%3ABool-instance-method" class="signature"><strong>#carry</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#carry%3D%28carry%3ABool%29-instance-method" class="signature"><strong>#carry=</strong>(carry : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#direction%3ABool-instance-method" class="signature"><strong>#direction</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#direction%3D%28direction%3ABool%29-instance-method" class="signature"><strong>#direction=</strong>(direction : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#interrupt%3ABool-instance-method" class="signature"><strong>#interrupt</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#interrupt%3D%28interrupt%3ABool%29-instance-method" class="signature"><strong>#interrupt=</strong>(interrupt : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#overflow%3ABool-instance-method" class="signature"><strong>#overflow</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#overflow%3D%28overflow%3ABool%29-instance-method" class="signature"><strong>#overflow=</strong>(overflow : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#parity%3ABool-instance-method" class="signature"><strong>#parity</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#parity%3D%28parity%3ABool%29-instance-method" class="signature"><strong>#parity=</strong>(parity : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sign%3ABool-instance-method" class="signature"><strong>#sign</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sign%3D%28sign%3ABool%29-instance-method" class="signature"><strong>#sign=</strong>(sign : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#to_u16%3AUInt16-instance-method" class="signature"><strong>#to_u16</strong> : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trap%3ABool-instance-method" class="signature"><strong>#trap</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trap%3D%28trap%3ABool%29-instance-method" class="signature"><strong>#trap=</strong>(trap : Bool)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zero%3ABool-instance-method" class="signature"><strong>#zero</strong> : Bool</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#zero%3D%28zero%3ABool%29-instance-method" class="signature"><strong>#zero=</strong>(zero : Bool)</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="from_u16(value:UInt16):Flags-class-method">
+      <div class="signature">
+        
+        def self.<strong>from_u16</strong>(value : UInt16) : <a href="../../Swanium/Core/Flags.html">Flags</a>
+
+        <a class="method-permalink" href="#from_u16%28value%3AUInt16%29%3AFlags-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L36" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="new(carry:Bool=false,parity:Bool=false,auxiliary_carry:Bool=false,zero:Bool=false,sign:Bool=false,trap:Bool=false,interrupt:Bool=false,direction:Bool=false,overflow:Bool=false)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(carry : Bool = <span class="n">false</span>, parity : Bool = <span class="n">false</span>, auxiliary_carry : Bool = <span class="n">false</span>, zero : Bool = <span class="n">false</span>, sign : Bool = <span class="n">false</span>, trap : Bool = <span class="n">false</span>, interrupt : Bool = <span class="n">false</span>, direction : Bool = <span class="n">false</span>, overflow : Bool = <span class="n">false</span>)
+
+        <a class="method-permalink" href="#new%28carry%3ABool%3Dfalse%2Cparity%3ABool%3Dfalse%2Cauxiliary_carry%3ABool%3Dfalse%2Czero%3ABool%3Dfalse%2Csign%3ABool%3Dfalse%2Ctrap%3ABool%3Dfalse%2Cinterrupt%3ABool%3Dfalse%2Cdirection%3ABool%3Dfalse%2Coverflow%3ABool%3Dfalse%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L15" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="parity_even?(value:UInt8):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>parity_even?</strong>(value : UInt8) : Bool
+
+        <a class="method-permalink" href="#parity_even%3F%28value%3AUInt8%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>The parity flag covers only the least-significant result byte.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L51" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="auxiliary_carry:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>auxiliary_carry</strong> : Bool
+
+        <a class="method-permalink" href="#auxiliary_carry%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L7" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="auxiliary_carry=(auxiliary_carry:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>auxiliary_carry=</strong>(auxiliary_carry : Bool)
+
+        <a class="method-permalink" href="#auxiliary_carry%3D%28auxiliary_carry%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L7" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="carry:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>carry</strong> : Bool
+
+        <a class="method-permalink" href="#carry%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L5" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="carry=(carry:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>carry=</strong>(carry : Bool)
+
+        <a class="method-permalink" href="#carry%3D%28carry%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L5" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="direction:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>direction</strong> : Bool
+
+        <a class="method-permalink" href="#direction%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L12" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="direction=(direction:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>direction=</strong>(direction : Bool)
+
+        <a class="method-permalink" href="#direction%3D%28direction%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L12" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="interrupt:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>interrupt</strong> : Bool
+
+        <a class="method-permalink" href="#interrupt%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L11" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="interrupt=(interrupt:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>interrupt=</strong>(interrupt : Bool)
+
+        <a class="method-permalink" href="#interrupt%3D%28interrupt%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L11" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="overflow:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>overflow</strong> : Bool
+
+        <a class="method-permalink" href="#overflow%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L13" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="overflow=(overflow:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>overflow=</strong>(overflow : Bool)
+
+        <a class="method-permalink" href="#overflow%3D%28overflow%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L13" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="parity:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>parity</strong> : Bool
+
+        <a class="method-permalink" href="#parity%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L6" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="parity=(parity:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>parity=</strong>(parity : Bool)
+
+        <a class="method-permalink" href="#parity%3D%28parity%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L6" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sign:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>sign</strong> : Bool
+
+        <a class="method-permalink" href="#sign%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L9" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sign=(sign:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>sign=</strong>(sign : Bool)
+
+        <a class="method-permalink" href="#sign%3D%28sign%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L9" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="to_u16:UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>to_u16</strong> : UInt16
+
+        <a class="method-permalink" href="#to_u16%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L22" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trap:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>trap</strong> : Bool
+
+        <a class="method-permalink" href="#trap%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L10" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trap=(trap:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>trap=</strong>(trap : Bool)
+
+        <a class="method-permalink" href="#trap%3D%28trap%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L10" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zero:Bool-instance-method">
+      <div class="signature">
+        
+        def <strong>zero</strong> : Bool
+
+        <a class="method-permalink" href="#zero%3ABool-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L8" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="zero=(zero:Bool)-instance-method">
+      <div class="signature">
+        
+        def <strong>zero=</strong>(zero : Bool)
+
+        <a class="method-permalink" href="#zero%3D%28zero%3ABool%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/flags.cr#L8" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>

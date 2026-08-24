@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.17.1">
+<meta name="crystal_docs.project_version" content="main">
+<meta name="crystal_docs.project_name" content="swanium">
+
+
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="../../js/doc.js"></script>
+
+  <meta name="repository-name" content="swanium">
+  <title>Swanium::Core::Registers - swanium main</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "../../";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="../../index.html">
+          swanium
+        </a>
+      </h1>
+
+      <span class="project-version">
+        main
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list">
+    <ul>
+  
+  <li class="parent open current" data-id="swanium/Swanium" data-name="swanium">
+      <a href="../../Swanium.html">Swanium</a>
+      
+        <ul>
+  
+  <li class="parent open current" data-id="swanium/Swanium/Core" data-name="swanium::core">
+      <a href="../../Swanium/Core.html">Core</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Core/AluOperation" data-name="swanium::core::aluoperation">
+      <a href="../../Swanium/Core/AluOperation.html">AluOperation</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Apu" data-name="swanium::core::apu">
+      <a href="../../Swanium/Core/Apu.html">Apu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CartridgeEeprom" data-name="swanium::core::cartridgeeeprom">
+      <a href="../../Swanium/Core/CartridgeEeprom.html">CartridgeEeprom</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CartridgeHeader" data-name="swanium::core::cartridgeheader">
+      <a href="../../Swanium/Core/CartridgeHeader.html">CartridgeHeader</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CartridgeImage" data-name="swanium::core::cartridgeimage">
+      <a href="../../Swanium/Core/CartridgeImage.html">CartridgeImage</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Cpu" data-name="swanium::core::cpu">
+      <a href="../../Swanium/Core/Cpu.html">Cpu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/CpuSnapshot" data-name="swanium::core::cpusnapshot">
+      <a href="../../Swanium/Core/CpuSnapshot.html">CpuSnapshot</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Flags" data-name="swanium::core::flags">
+      <a href="../../Swanium/Core/Flags.html">Flags</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/FlatMemory" data-name="swanium::core::flatmemory">
+      <a href="../../Swanium/Core/FlatMemory.html">FlatMemory</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/InstructionTrace" data-name="swanium::core::instructiontrace">
+      <a href="../../Swanium/Core/InstructionTrace.html">InstructionTrace</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Machine" data-name="swanium::core::machine">
+      <a href="../../Swanium/Core/Machine.html">Machine</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/MemoryBus" data-name="swanium::core::memorybus">
+      <a href="../../Swanium/Core/MemoryBus.html">MemoryBus</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/ModRm" data-name="swanium::core::modrm">
+      <a href="../../Swanium/Core/ModRm.html">ModRm</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/PcmSampleBuffer" data-name="swanium::core::pcmsamplebuffer">
+      <a href="../../Swanium/Core/PcmSampleBuffer.html">PcmSampleBuffer</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Ppu" data-name="swanium::core::ppu">
+      <a href="../../Swanium/Core/Ppu.html">Ppu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/RegisterOrMemory" data-name="swanium::core::registerormemory">
+      <a href="../../Swanium/Core/RegisterOrMemory.html">RegisterOrMemory</a>
+      
+    </li>
+  
+  <li class=" current" data-id="swanium/Swanium/Core/Registers" data-name="swanium::core::registers">
+      <a href="../../Swanium/Core/Registers.html">Registers</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Rtc" data-name="swanium::core::rtc">
+      <a href="../../Swanium/Core/Rtc.html">Rtc</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/SaveMedium" data-name="swanium::core::savemedium">
+      <a href="../../Swanium/Core/SaveMedium.html">SaveMedium</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/SaveState" data-name="swanium::core::savestate">
+      <a href="../../Swanium/Core/SaveState.html">SaveState</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/SaveStateError" data-name="swanium::core::savestateerror">
+      <a href="../../Swanium/Core/SaveStateError.html">SaveStateError</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/Sha256" data-name="swanium::core::sha256">
+      <a href="../../Swanium/Core/Sha256.html">Sha256</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/ShiftOperation" data-name="swanium::core::shiftoperation">
+      <a href="../../Swanium/Core/ShiftOperation.html">ShiftOperation</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/V30AddressDecoder" data-name="swanium::core::v30addressdecoder">
+      <a href="../../Swanium/Core/V30AddressDecoder.html">V30AddressDecoder</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanBus" data-name="swanium::core::wonderswanbus">
+      <a href="../../Swanium/Core/WonderSwanBus.html">WonderSwanBus</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanDmaController" data-name="swanium::core::wonderswandmacontroller">
+      <a href="../../Swanium/Core/WonderSwanDmaController.html">WonderSwanDmaController</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanHyperVoice" data-name="swanium::core::wonderswanhypervoice">
+      <a href="../../Swanium/Core/WonderSwanHyperVoice.html">WonderSwanHyperVoice</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanInterrupt" data-name="swanium::core::wonderswaninterrupt">
+      <a href="../../Swanium/Core/WonderSwanInterrupt.html">WonderSwanInterrupt</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanInterruptController" data-name="swanium::core::wonderswaninterruptcontroller">
+      <a href="../../Swanium/Core/WonderSwanInterruptController.html">WonderSwanInterruptController</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanKey" data-name="swanium::core::wonderswankey">
+      <a href="../../Swanium/Core/WonderSwanKey.html">WonderSwanKey</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanModel" data-name="swanium::core::wonderswanmodel">
+      <a href="../../Swanium/Core/WonderSwanModel.html">WonderSwanModel</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanNoiseGenerator" data-name="swanium::core::wonderswannoisegenerator">
+      <a href="../../Swanium/Core/WonderSwanNoiseGenerator.html">WonderSwanNoiseGenerator</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanPalette" data-name="swanium::core::wonderswanpalette">
+      <a href="../../Swanium/Core/WonderSwanPalette.html">WonderSwanPalette</a>
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Core/WonderSwanSpriteLatch" data-name="swanium::core::wonderswanspritelatch">
+      <a href="../../Swanium/Core/WonderSwanSpriteLatch.html">WonderSwanSpriteLatch</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanSpriteLatch/Sprite" data-name="swanium::core::wonderswanspritelatch::sprite">
+      <a href="../../Swanium/Core/WonderSwanSpriteLatch/Sprite.html">Sprite</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanSweepGenerator" data-name="swanium::core::wonderswansweepgenerator">
+      <a href="../../Swanium/Core/WonderSwanSweepGenerator.html">WonderSwanSweepGenerator</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanVoiceChannel" data-name="swanium::core::wonderswanvoicechannel">
+      <a href="../../Swanium/Core/WonderSwanVoiceChannel.html">WonderSwanVoiceChannel</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Core/WonderSwanWaveGenerator" data-name="swanium::core::wonderswanwavegenerator">
+      <a href="../../Swanium/Core/WonderSwanWaveGenerator.html">WonderSwanWaveGenerator</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Frontend" data-name="swanium::frontend">
+      <a href="../../Swanium/Frontend.html">Frontend</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/Debugger" data-name="swanium::frontend::debugger">
+      <a href="../../Swanium/Frontend/Debugger.html">Debugger</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/InputBindings" data-name="swanium::frontend::inputbindings">
+      <a href="../../Swanium/Frontend/InputBindings.html">InputBindings</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/LinuxMenu" data-name="swanium::frontend::linuxmenu">
+      <a href="../../Swanium/Frontend/LinuxMenu.html">LinuxMenu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/MacosMenu" data-name="swanium::frontend::macosmenu">
+      <a href="../../Swanium/Frontend/MacosMenu.html">MacosMenu</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/NativeControls" data-name="swanium::frontend::nativecontrols">
+      <a href="../../Swanium/Frontend/NativeControls.html">NativeControls</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/VideoTestPattern" data-name="swanium::frontend::videotestpattern">
+      <a href="../../Swanium/Frontend/VideoTestPattern.html">VideoTestPattern</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Frontend/WindowsMenu" data-name="swanium::frontend::windowsmenu">
+      <a href="../../Swanium/Frontend/WindowsMenu.html">WindowsMenu</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Platform" data-name="swanium::platform">
+      <a href="../../Swanium/Platform.html">Platform</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/AudioResampler" data-name="swanium::platform::audioresampler">
+      <a href="../../Swanium/Platform/AudioResampler.html">AudioResampler</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/RomLoader" data-name="swanium::platform::romloader">
+      <a href="../../Swanium/Platform/RomLoader.html">RomLoader</a>
+      
+    </li>
+  
+  <li class="parent " data-id="swanium/Swanium/Platform/Sdl" data-name="swanium::platform::sdl">
+      <a href="../../Swanium/Platform/Sdl.html">Sdl</a>
+      
+        <ul>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/Sdl/WindowSession" data-name="swanium::platform::sdl::windowsession">
+      <a href="../../Swanium/Platform/Sdl/WindowSession.html">WindowSession</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/SdlError" data-name="swanium::platform::sdlerror">
+      <a href="../../Swanium/Platform/SdlError.html">SdlError</a>
+      
+    </li>
+  
+  <li class=" " data-id="swanium/Swanium/Platform/StateStore" data-name="swanium::platform::statestore">
+      <a href="../../Swanium/Platform/StateStore.html">StateStore</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+</ul>
+
+  </div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    struct
+  </span> Swanium::<wbr>Core::<wbr>Registers
+
+</h1>
+
+
+  <ul class="superclass-hierarchy"><li class="superclass"><a href="../../Swanium/Core/Registers.html">Swanium::Core::Registers</a></li><li class="superclass">Struct</li><li class="superclass">Value</li><li class="superclass">Object</li></ul>
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>General-purpose and segment registers of the NEC V30.</p>
+<p>The index methods intentionally use the 8086 ModRM encoding: 8-bit
+registers are AL, CL, DL, BL, AH, CH, DH, BH; 16-bit registers are AX,
+CX, DX, BX, SP, BP, SI, DI.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      <a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L8" target="_blank">
+        swanium/core/registers.cr
+      </a>
+    
+    <br/>
+  
+
+
+
+
+
+  
+  <h2>
+    <a id="constructors" class="anchor" href="#constructors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructors
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#new%28ax%3AUInt16%3D0_u16%2Ccx%3AUInt16%3D0_u16%2Cdx%3AUInt16%3D0_u16%2Cbx%3AUInt16%3D0_u16%2Csp%3AUInt16%3D0_u16%2Cbp%3AUInt16%3D0_u16%2Csi%3AUInt16%3D0_u16%2Cdi%3AUInt16%3D0_u16%2Ccs%3AUInt16%3D0_u16%2Cds%3AUInt16%3D0_u16%2Css%3AUInt16%3D0_u16%2Ces%3AUInt16%3D0_u16%2Cip%3AUInt16%3D0_u16%29-class-method" class="signature"><strong>.new</strong>(ax : UInt16 = <span class="n">0_u16</span>, cx : UInt16 = <span class="n">0_u16</span>, dx : UInt16 = <span class="n">0_u16</span>, bx : UInt16 = <span class="n">0_u16</span>, sp : UInt16 = <span class="n">0_u16</span>, bp : UInt16 = <span class="n">0_u16</span>, si : UInt16 = <span class="n">0_u16</span>, di : UInt16 = <span class="n">0_u16</span>, cs : UInt16 = <span class="n">0_u16</span>, ds : UInt16 = <span class="n">0_u16</span>, ss : UInt16 = <span class="n">0_u16</span>, es : UInt16 = <span class="n">0_u16</span>, ip : UInt16 = <span class="n">0_u16</span>)</a>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-summary" class="anchor" href="#instance-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#ax%3AUInt16-instance-method" class="signature"><strong>#ax</strong> : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ax%3D%28ax%3AUInt16%29-instance-method" class="signature"><strong>#ax=</strong>(ax : UInt16)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bp%3AUInt16-instance-method" class="signature"><strong>#bp</strong> : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bp%3D%28bp%3AUInt16%29-instance-method" class="signature"><strong>#bp=</strong>(bp : UInt16)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bx%3AUInt16-instance-method" class="signature"><strong>#bx</strong> : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#bx%3D%28bx%3AUInt16%29-instance-method" class="signature"><strong>#bx=</strong>(bx : UInt16)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cs%3AUInt16-instance-method" class="signature"><strong>#cs</strong> : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cs%3D%28cs%3AUInt16%29-instance-method" class="signature"><strong>#cs=</strong>(cs : UInt16)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cx%3AUInt16-instance-method" class="signature"><strong>#cx</strong> : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#cx%3D%28cx%3AUInt16%29-instance-method" class="signature"><strong>#cx=</strong>(cx : UInt16)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#di%3AUInt16-instance-method" class="signature"><strong>#di</strong> : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#di%3D%28di%3AUInt16%29-instance-method" class="signature"><strong>#di=</strong>(di : UInt16)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ds%3AUInt16-instance-method" class="signature"><strong>#ds</strong> : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ds%3D%28ds%3AUInt16%29-instance-method" class="signature"><strong>#ds=</strong>(ds : UInt16)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#dx%3AUInt16-instance-method" class="signature"><strong>#dx</strong> : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#dx%3D%28dx%3AUInt16%29-instance-method" class="signature"><strong>#dx=</strong>(dx : UInt16)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#es%3AUInt16-instance-method" class="signature"><strong>#es</strong> : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#es%3D%28es%3AUInt16%29-instance-method" class="signature"><strong>#es=</strong>(es : UInt16)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ip%3AUInt16-instance-method" class="signature"><strong>#ip</strong> : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ip%3D%28ip%3AUInt16%29-instance-method" class="signature"><strong>#ip=</strong>(ip : UInt16)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#reg16%28index%3AUInt8%29%3AUInt16-instance-method" class="signature"><strong>#reg16</strong>(index : UInt8) : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#reg8%28index%3AUInt8%29%3AUInt8-instance-method" class="signature"><strong>#reg8</strong>(index : UInt8) : UInt8</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#segment%28index%3AUInt8%29%3AUInt16-instance-method" class="signature"><strong>#segment</strong>(index : UInt8) : UInt16</a>
+        
+          <div class="summary"><p>Segment-register encoding is ES, CS, SS, DS.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_reg16%28index%3AUInt8%2Cvalue%3AUInt16%29%3ANil-instance-method" class="signature"><strong>#set_reg16</strong>(index : UInt8, value : UInt16) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_reg8%28index%3AUInt8%2Cvalue%3AUInt8%29%3ANil-instance-method" class="signature"><strong>#set_reg8</strong>(index : UInt8, value : UInt8) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#set_segment%28index%3AUInt8%2Cvalue%3AUInt16%29%3ANil-instance-method" class="signature"><strong>#set_segment</strong>(index : UInt8, value : UInt16) : Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#si%3AUInt16-instance-method" class="signature"><strong>#si</strong> : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#si%3D%28si%3AUInt16%29-instance-method" class="signature"><strong>#si=</strong>(si : UInt16)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sp%3AUInt16-instance-method" class="signature"><strong>#sp</strong> : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#sp%3D%28sp%3AUInt16%29-instance-method" class="signature"><strong>#sp=</strong>(sp : UInt16)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ss%3AUInt16-instance-method" class="signature"><strong>#ss</strong> : UInt16</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ss%3D%28ss%3AUInt16%29-instance-method" class="signature"><strong>#ss=</strong>(ss : UInt16)</a>
+        
+      </li>
+    
+  </ul>
+
+
+
+  <div class="methods-inherited">
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+      
+
+
+      
+
+
+      
+
+
+      
+
+
+    
+  </div>
+
+  
+  <h2>
+    <a id="constructor-detail" class="anchor" href="#constructor-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Constructor Detail
+  </h2>
+  
+    <div class="entry-detail" id="new(ax:UInt16=0_u16,cx:UInt16=0_u16,dx:UInt16=0_u16,bx:UInt16=0_u16,sp:UInt16=0_u16,bp:UInt16=0_u16,si:UInt16=0_u16,di:UInt16=0_u16,cs:UInt16=0_u16,ds:UInt16=0_u16,ss:UInt16=0_u16,es:UInt16=0_u16,ip:UInt16=0_u16)-class-method">
+      <div class="signature">
+        
+        def self.<strong>new</strong>(ax : UInt16 = <span class="n">0_u16</span>, cx : UInt16 = <span class="n">0_u16</span>, dx : UInt16 = <span class="n">0_u16</span>, bx : UInt16 = <span class="n">0_u16</span>, sp : UInt16 = <span class="n">0_u16</span>, bp : UInt16 = <span class="n">0_u16</span>, si : UInt16 = <span class="n">0_u16</span>, di : UInt16 = <span class="n">0_u16</span>, cs : UInt16 = <span class="n">0_u16</span>, ds : UInt16 = <span class="n">0_u16</span>, ss : UInt16 = <span class="n">0_u16</span>, es : UInt16 = <span class="n">0_u16</span>, ip : UInt16 = <span class="n">0_u16</span>)
+
+        <a class="method-permalink" href="#new%28ax%3AUInt16%3D0_u16%2Ccx%3AUInt16%3D0_u16%2Cdx%3AUInt16%3D0_u16%2Cbx%3AUInt16%3D0_u16%2Csp%3AUInt16%3D0_u16%2Cbp%3AUInt16%3D0_u16%2Csi%3AUInt16%3D0_u16%2Cdi%3AUInt16%3D0_u16%2Ccs%3AUInt16%3D0_u16%2Cds%3AUInt16%3D0_u16%2Css%3AUInt16%3D0_u16%2Ces%3AUInt16%3D0_u16%2Cip%3AUInt16%3D0_u16%29-class-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L24" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+  
+  <h2>
+    <a id="instance-method-detail" class="anchor" href="#instance-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Instance Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="ax:UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>ax</strong> : UInt16
+
+        <a class="method-permalink" href="#ax%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L9" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ax=(ax:UInt16)-instance-method">
+      <div class="signature">
+        
+        def <strong>ax=</strong>(ax : UInt16)
+
+        <a class="method-permalink" href="#ax%3D%28ax%3AUInt16%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L9" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bp:UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>bp</strong> : UInt16
+
+        <a class="method-permalink" href="#bp%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L14" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bp=(bp:UInt16)-instance-method">
+      <div class="signature">
+        
+        def <strong>bp=</strong>(bp : UInt16)
+
+        <a class="method-permalink" href="#bp%3D%28bp%3AUInt16%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L14" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bx:UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>bx</strong> : UInt16
+
+        <a class="method-permalink" href="#bx%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L12" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="bx=(bx:UInt16)-instance-method">
+      <div class="signature">
+        
+        def <strong>bx=</strong>(bx : UInt16)
+
+        <a class="method-permalink" href="#bx%3D%28bx%3AUInt16%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L12" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cs:UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>cs</strong> : UInt16
+
+        <a class="method-permalink" href="#cs%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L18" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cs=(cs:UInt16)-instance-method">
+      <div class="signature">
+        
+        def <strong>cs=</strong>(cs : UInt16)
+
+        <a class="method-permalink" href="#cs%3D%28cs%3AUInt16%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L18" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cx:UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>cx</strong> : UInt16
+
+        <a class="method-permalink" href="#cx%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L10" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="cx=(cx:UInt16)-instance-method">
+      <div class="signature">
+        
+        def <strong>cx=</strong>(cx : UInt16)
+
+        <a class="method-permalink" href="#cx%3D%28cx%3AUInt16%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L10" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="di:UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>di</strong> : UInt16
+
+        <a class="method-permalink" href="#di%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L16" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="di=(di:UInt16)-instance-method">
+      <div class="signature">
+        
+        def <strong>di=</strong>(di : UInt16)
+
+        <a class="method-permalink" href="#di%3D%28di%3AUInt16%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L16" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ds:UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>ds</strong> : UInt16
+
+        <a class="method-permalink" href="#ds%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L19" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ds=(ds:UInt16)-instance-method">
+      <div class="signature">
+        
+        def <strong>ds=</strong>(ds : UInt16)
+
+        <a class="method-permalink" href="#ds%3D%28ds%3AUInt16%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L19" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="dx:UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>dx</strong> : UInt16
+
+        <a class="method-permalink" href="#dx%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L11" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="dx=(dx:UInt16)-instance-method">
+      <div class="signature">
+        
+        def <strong>dx=</strong>(dx : UInt16)
+
+        <a class="method-permalink" href="#dx%3D%28dx%3AUInt16%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L11" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="es:UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>es</strong> : UInt16
+
+        <a class="method-permalink" href="#es%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L21" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="es=(es:UInt16)-instance-method">
+      <div class="signature">
+        
+        def <strong>es=</strong>(es : UInt16)
+
+        <a class="method-permalink" href="#es%3D%28es%3AUInt16%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L21" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ip:UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>ip</strong> : UInt16
+
+        <a class="method-permalink" href="#ip%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L22" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ip=(ip:UInt16)-instance-method">
+      <div class="signature">
+        
+        def <strong>ip=</strong>(ip : UInt16)
+
+        <a class="method-permalink" href="#ip%3D%28ip%3AUInt16%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L22" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="reg16(index:UInt8):UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>reg16</strong>(index : UInt8) : UInt16
+
+        <a class="method-permalink" href="#reg16%28index%3AUInt8%29%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L32" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="reg8(index:UInt8):UInt8-instance-method">
+      <div class="signature">
+        
+        def <strong>reg8</strong>(index : UInt8) : UInt8
+
+        <a class="method-permalink" href="#reg8%28index%3AUInt8%29%3AUInt8-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L58" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="segment(index:UInt8):UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>segment</strong>(index : UInt8) : UInt16
+
+        <a class="method-permalink" href="#segment%28index%3AUInt8%29%3AUInt16-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Segment-register encoding is ES, CS, SS, DS.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L87" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_reg16(index:UInt8,value:UInt16):Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>set_reg16</strong>(index : UInt8, value : UInt16) : Nil
+
+        <a class="method-permalink" href="#set_reg16%28index%3AUInt8%2Cvalue%3AUInt16%29%3ANil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L45" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_reg8(index:UInt8,value:UInt8):Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>set_reg8</strong>(index : UInt8, value : UInt8) : Nil
+
+        <a class="method-permalink" href="#set_reg8%28index%3AUInt8%2Cvalue%3AUInt8%29%3ANil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L71" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="set_segment(index:UInt8,value:UInt16):Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>set_segment</strong>(index : UInt8, value : UInt16) : Nil
+
+        <a class="method-permalink" href="#set_segment%28index%3AUInt8%2Cvalue%3AUInt16%29%3ANil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L96" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="si:UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>si</strong> : UInt16
+
+        <a class="method-permalink" href="#si%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L15" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="si=(si:UInt16)-instance-method">
+      <div class="signature">
+        
+        def <strong>si=</strong>(si : UInt16)
+
+        <a class="method-permalink" href="#si%3D%28si%3AUInt16%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L15" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sp:UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>sp</strong> : UInt16
+
+        <a class="method-permalink" href="#sp%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L13" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="sp=(sp:UInt16)-instance-method">
+      <div class="signature">
+        
+        def <strong>sp=</strong>(sp : UInt16)
+
+        <a class="method-permalink" href="#sp%3D%28sp%3AUInt16%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L13" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ss:UInt16-instance-method">
+      <div class="signature">
+        
+        def <strong>ss</strong> : UInt16
+
+        <a class="method-permalink" href="#ss%3AUInt16-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L20" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ss=(ss:UInt16)-instance-method">
+      <div class="signature">
+        
+        def <strong>ss=</strong>(ss : UInt16)
+
+        <a class="method-permalink" href="#ss%3D%28ss%3AUInt16%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/bubio/swanium-crystal/blob/226dca1474f794e54f7bba2824c7aa6ff2997f96/src/swanium/core/registers.cr#L20" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+
+
+
+</div>
+
+</body>
+</html>
