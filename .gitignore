@@ -1,6 +1,7 @@
 /.shards/
 /lib/
 /bin/swanium
+/bin/swanium-crystal
 /bin/linux-native-window-probe
 /bin/linux-native-wayland-probe
 /dist/
@@ -15,3 +16,4 @@
 /bin/*.rc
 /bin/*.res
 /bin/*.pdb
+/bin/*.o
