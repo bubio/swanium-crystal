@@ -20,7 +20,7 @@ module Swanium
       RENDERER_ACCELERATED         = 0x00000002_u32
       TEXTUREACCESS_STREAMING      =              1
       PIXELFORMAT_RGBA32           =  376840196_u32 # ABGR8888 on little-endian hosts
-      AUDIO_FRAMES_PER_BUFFER      =        256_u16
+      AUDIO_FRAMES_PER_BUFFER      =       2048_u16
       AUDIO_PREROLL_FRAMES         =              3
       AUDIO_MAX_QUEUE_BYTES        =      9_600_u32 # 100 ms at 24 kHz stereo S16
       AUDIO_ALLOW_RATE_CHANGE      =           0x01
