@@ -499,7 +499,7 @@ void swanium_linux_menu_state(int paused, int scale, int fullscreen, int rendere
 int swanium_linux_menu_volume(void) { return volume_slider ? (int)gtk_range_get_value(GTK_RANGE(volume_slider)) : 100; }
 int swanium_linux_menu_key_state(int scancode) { return scancode >= 0 && scancode < SDL_NUM_SCANCODES ? key_state[scancode] : 0; }
 void swanium_linux_menu_error(const char *text) { GtkWidget *dialog = gtk_message_dialog_new(GTK_WINDOW(window), GTK_DIALOG_MODAL, GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE, "%s", text); gtk_dialog_run(GTK_DIALOG(dialog)); gtk_widget_destroy(dialog); }
-void swanium_linux_menu_about(void) { GtkWidget *dialog = gtk_message_dialog_new(GTK_WINDOW(window), GTK_DIALOG_MODAL, GTK_MESSAGE_INFO, GTK_BUTTONS_CLOSE, "Swanium Crystal\nWonderSwan and WonderSwan Color emulator.\n\nVersion 1.0.0\nLicensed under the MIT License."); gtk_dialog_run(GTK_DIALOG(dialog)); gtk_widget_destroy(dialog); }
+void swanium_linux_menu_about(void) { GtkWidget *dialog = gtk_message_dialog_new(GTK_WINDOW(window), GTK_DIALOG_MODAL, GTK_MESSAGE_INFO, GTK_BUTTONS_CLOSE, "Swanium Crystal\nWonderSwan and WonderSwan Color emulator.\n\nVersion 1.0.1\nLicensed under the MIT License."); gtk_dialog_run(GTK_DIALOG(dialog)); gtk_widget_destroy(dialog); }
 static gboolean settings_key_pressed(GtkWidget *widget, GdkEventKey *event, gpointer data) {
   (void)widget; (void)data;
   if (keyboard_capture < 0) return FALSE;

@@ -11,7 +11,7 @@ require "./swanium/platform/rom_loader"
 require "./swanium/platform/state_store"
 
 module Swanium
-  VERSION = "1.0.0"
+  VERSION = "1.0.1"
 
   def self.run(arguments : Array(String)) : Nil
     sdl_smoke = false

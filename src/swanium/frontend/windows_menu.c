@@ -387,7 +387,7 @@ void swanium_windows_menu_error(const char *text) {
   wchar_t *wide = utf8_to_wide(text); MessageBoxW(window_handle, wide ? wide : L"Unknown error", L"Swanium Crystal", MB_OK | MB_ICONERROR); free(wide);
 }
 void swanium_windows_menu_about(void) {
-  MessageBoxW(window_handle, L"Swanium Crystal\nWonderSwan and WonderSwan Color emulator.\n\nVersion 1.0.0\nLicensed under the MIT License.", L"About Swanium Crystal", MB_OK | MB_ICONINFORMATION);
+  MessageBoxW(window_handle, L"Swanium Crystal\nWonderSwan and WonderSwan Color emulator.\n\nVersion 1.0.1\nLicensed under the MIT License.", L"About Swanium Crystal", MB_OK | MB_ICONINFORMATION);
 }
 void swanium_windows_menu_settings(void) {
   if (settings_window) { SetForegroundWindow(settings_window); return; }
