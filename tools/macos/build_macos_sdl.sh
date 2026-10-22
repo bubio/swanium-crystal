@@ -6,8 +6,8 @@ set -eu
 
 prefix=${1:?usage: build_macos_sdl.sh INSTALL_PREFIX}
 workdir=${2:-"${prefix}.build"}
-sdl3_version=3.4.12
-sdl3_sha256=f07b958a9ac5020fb7a44cadb957f658b2149c3c8abb4f63145fac9303249db7
+sdl3_version=3.4.18
+sdl3_sha256=9c75cf16330322c217dedd2e0609f1124f1b54b8633e763467b4684d0f4334a3
 sdl2_compat_version=2.32.70
 sdl2_compat_sha256=998fa62557eb46ffe7e5c3e2c123bc332f7df9d9f593b3ceed88ed1158428a44
 deployment_target=${MACOSX_DEPLOYMENT_TARGET:-13.5}
