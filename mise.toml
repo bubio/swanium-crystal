@@ -1,10 +1,10 @@
 [tools]
 # Crystal is installed by mise. LLVM ships with Crystal's official distribution;
 # SDL2 remains a system library because it must match the host window system.
-crystal = "1.18.2"
+crystal = "1.22.0"
 
 [vars]
-llvm_version = "15.0.7"
+llvm_version = "22.1.3"
 sdl2_version = "2.32.70"
 sdl3_version = "3.4.12"
 
