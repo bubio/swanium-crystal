@@ -8,8 +8,8 @@ prefix=${1:?usage: build_macos_sdl.sh INSTALL_PREFIX}
 workdir=${2:-"${prefix}.build"}
 sdl3_version=3.4.18
 sdl3_sha256=9c75cf16330322c217dedd2e0609f1124f1b54b8633e763467b4684d0f4334a3
-sdl2_compat_version=2.32.70
-sdl2_compat_sha256=998fa62557eb46ffe7e5c3e2c123bc332f7df9d9f593b3ceed88ed1158428a44
+sdl2_compat_version=2.32.74
+sdl2_compat_sha256=ec68abde77e2e459c8abc4f9587b8976b5d2a657b2bfda2fb3a079b0f8924588
 deployment_target=${MACOSX_DEPLOYMENT_TARGET:-13.5}
 architecture=${CMAKE_OSX_ARCHITECTURES:-$(uname -m)}
 
